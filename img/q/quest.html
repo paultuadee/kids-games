@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ภารกิจนักสืบจิ๋ว</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap">
+<style>
+/* Layout: a detective's adventure book — a chapter shelf, a winding trail map, then one big illustrated stage with a tool tray under it */
+:root{--cream:#fff7ee;--ink:#5b4636;--soft:#9a8574;--berry:#f2768c;--berry-d:#d95a72;--sun:#ffd166;--sun-d:#f0b93a;--mint:#7fd3a8;--mint-d:#4fb784;--sky:#7cc0ef;--sky-d:#2f8fc9;--orange:#f3a23c;--orange-d:#d9841c;
+  --shadow:0 6px 0 rgba(91,70,54,.13);--font:'Mali','Sarabun','Noto Sans Thai',system-ui,sans-serif;color-scheme:light}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);font-weight:600;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  background:radial-gradient(40vmax 30vmax at 0% 0%,#ffe3d2,transparent 70%),radial-gradient(40vmax 30vmax at 100% 100%,#e9e0fb,transparent 70%),radial-gradient(35vmax 30vmax at 100% 10%,#d9ecfb,transparent 70%),var(--cream)}
+button{font-family:inherit;color:inherit;font-weight:700;border:0;cursor:pointer;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+img{-webkit-user-drag:none;user-select:none}
+.screen{position:fixed;inset:0;overflow-y:auto;padding:max(10px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:24px;display:grid;place-items:center;flex:none;text-decoration:none;color:var(--ink)}
+.round:active,.press:active{transform:scale(.93)}
+.top{display:flex;align-items:center;gap:10px}
+.top h1,.top h2{flex:1;margin:0;text-align:center;line-height:1.1}
+
+/* ---------- home ---------- */
+.title{font-size:clamp(30px,9.5vw,46px);color:var(--berry);text-shadow:3px 3px 0 #fff,5px 5px 0 var(--sun)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--sun);border-radius:999px;padding:6px 14px;font-size:19px;box-shadow:0 3px 0 rgba(91,70,54,.18);white-space:nowrap}
+.chapters{display:grid;gap:14px}
+.chap{position:relative;display:grid;grid-template-columns:40% 1fr;align-items:center;gap:12px;background:#fff;border-radius:30px;padding:9px;box-shadow:var(--shadow);text-align:left;border:4px solid #fff;transition:transform .12s}
+.chap:active{transform:scale(.97)}
+.chap .pic{aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative}
+.chap .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap .pic .ic{position:absolute;left:6px;top:6px;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 0 rgba(91,70,54,.15)}
+.chap .t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chap b{font-size:clamp(23px,6.6vw,30px);line-height:1.1}
+.chap .sub{font-size:15px;color:var(--soft)}
+.chap .go{align-self:flex-start;border-radius:999px;padding:6px 16px;color:#fff;font-size:18px}
+.stk-row{display:flex;gap:2px;flex-wrap:wrap}
+.stk-row i{width:22px;height:22px;border-radius:50%;display:block;background:#f1e2d2}
+.stk-row i.on{background:var(--sun);box-shadow:inset 0 0 0 3px var(--sun-d)}
+.bookbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:999px;padding:12px;font-size:21px;box-shadow:var(--shadow)}
+.hub{align-self:flex-start;font-size:16px;color:var(--soft);text-decoration:none;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(91,70,54,.1)}
+
+/* ---------- map ---------- */
+.trail{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 0 20px}
+.stop{position:relative;display:flex;align-items:center;gap:14px;width:78%;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:var(--shadow);text-align:left;transition:transform .12s}
+.stop:nth-child(odd){align-self:flex-start}.stop:nth-child(even){align-self:flex-end;flex-direction:row-reverse;padding:8px 8px 8px 18px;text-align:right}
+.stop:active{transform:scale(.96)}
+.stop .ph{width:84px;height:84px;border-radius:50%;overflow:hidden;flex:none;border:5px solid var(--cc,#ffd166);position:relative}
+.stop .ph img{width:100%;height:100%;object-fit:cover}
+.stop .n{font-size:15px;color:var(--soft)}
+.stop b{display:block;font-size:clamp(18px,5vw,22px);line-height:1.15}
+.stop .st{font-size:18px;letter-spacing:1px;color:var(--sun-d)}
+.stop.lock{opacity:.55;filter:grayscale(.7)}
+.stop.lock .ph::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.55);font-size:30px}
+.stop.now{animation:nudge 1.6s ease-in-out infinite}
+.stop.now .ph{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--berry)}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+.stop .sk{position:absolute;width:54px;height:54px;object-fit:contain;bottom:-8px;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.stop:nth-child(odd) .sk{left:58px}.stop:nth-child(even) .sk{right:58px}
+
+/* ---------- play ---------- */
+#play{overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#play .wrap{height:100%;max-width:760px;gap:10px}
+.steps{flex:1;display:flex;justify-content:center;gap:6px;min-width:0}
+.steps span{display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:6px 10px;font-size:clamp(13px,3.6vw,16px);box-shadow:0 3px 0 rgba(91,70,54,.1);opacity:.45;white-space:nowrap}
+.steps span.on{opacity:1;background:var(--sun);transform:scale(1.06)}
+.steps span.done{opacity:.85}
+.steps span .lb{display:none}
+.steps span.on .lb{display:inline}
+.stagebox{position:relative;width:100%;flex:none}
+.stage{position:relative;width:100%;aspect-ratio:3/2;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff;background:#f3e6d6;touch-action:none;container-type:inline-size}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ab{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.talk{display:flex;align-items:flex-start;gap:8px;min-height:2.6em}
+.talk .who{font-size:30px;line-height:1;flex:none;animation:none}
+.talk.on .who{animation:chat .5s ease-in-out infinite alternate}
+@keyframes chat{to{transform:rotate(-8deg) scale(1.08)}}
+.talk p{margin:0;background:#fff;border-radius:18px;padding:8px 12px;font-size:clamp(15px,4vw,18px);line-height:1.35;box-shadow:0 3px 0 rgba(91,70,54,.1);flex:1;min-width:0}
+.tray{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.line{display:flex;align-items:flex-end;justify-content:center;gap:2%;width:100%}
+.fr{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:20px;transition:transform .15s,background .2s;touch-action:none}
+.fr img{display:block;height:var(--lh,180px);width:auto;pointer-events:none}
+.fr .nm{font-size:clamp(13px,3.6vw,16px);background:#fff;border-radius:999px;padding:1px 10px;margin-top:2px;box-shadow:0 2px 0 rgba(91,70,54,.1);white-space:nowrap}
+.fr.pick{background:rgba(255,209,102,.25)}
+.fr.no{animation:wob .45s}
+.fr.yes{background:rgba(127,211,168,.35);box-shadow:inset 0 0 0 5px var(--mint-d)}
+.fr.dim{opacity:.35}
+.fr.hop img{animation:hop .5s ease-out 2}
+@keyframes wob{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
+@keyframes hop{50%{transform:translateY(-14%)}}
+.tools{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap;width:100%}
+.tool{position:relative;background:#fff;border-radius:24px;padding:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;touch-action:none;transition:transform .15s}
+.tool img{width:clamp(58px,16vw,92px);height:clamp(58px,16vw,92px);object-fit:contain;pointer-events:none}
+.tool .emo{font-size:clamp(44px,12vw,70px);line-height:1.2}
+.tool.sel{box-shadow:0 0 0 5px var(--sun),var(--shadow);transform:translateY(-4px)}
+.tool.used{opacity:.35}
+.bigbtn{background:var(--berry);color:#fff;border-radius:999px;font-size:clamp(22px,6.5vw,30px);padding:12px 26px;box-shadow:0 7px 0 var(--berry-d);display:flex;align-items:center;gap:10px}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 var(--berry-d)}
+.bigbtn.mint{background:var(--mint-d);box-shadow:0 7px 0 #3a9a6b}
+.bigbtn.sky{background:var(--sky-d);box-shadow:0 7px 0 #1f6f9f}
+.bigbtn.off{opacity:.4;pointer-events:none}
+.bigbtn.go{animation:bob2 1.2s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-4px)}}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
+
+/* magnifier */
+.lens{position:absolute;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border-radius:50%;border:1.6cqw solid #c98a2b;box-shadow:0 0 0 .6cqw #fff,0 1.2cqw 2cqw rgba(0,0,0,.3),inset 0 0 1.5cqw rgba(0,0,0,.25);background-repeat:no-repeat;z-index:20;touch-action:none;cursor:grab}
+.lens::after{content:"";position:absolute;width:4cqw;height:13cqw;left:calc(100% - 1cqw);top:calc(100% - 3cqw);background:linear-gradient(90deg,#8a5a2b,#b07a4f,#8a5a2b);border-radius:2cqw;transform:rotate(-45deg);transform-origin:50% 0;box-shadow:0 .6cqw 0 rgba(0,0,0,.2)}
+.lens.hot{border-color:#ff7a3c}
+.lens.found{border-color:#4fb784;transition:left .5s,top .5s}
+.lens .hand{position:absolute;right:-4cqw;bottom:-6cqw;font-size:8cqw;animation:pt 1s ease-in-out infinite}
+@keyframes pt{50%{transform:translate(-1.5cqw,-1.5cqw)}}
+.ring{position:absolute;border-radius:50%;border:1cqw solid #ffc400;box-shadow:0 0 0 .5cqw rgba(255,255,255,.85),0 0 3cqw #ffc400;transform:translate(-50%,-50%);pointer-events:none;animation:ringp 1s ease-in-out infinite;z-index:15}
+@keyframes ringp{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.spark{position:absolute;font-size:7cqw;pointer-events:none;z-index:30;animation:spark 1s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2)}}
+.num{position:absolute;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;font-size:5.6cqw;box-shadow:0 0 0 .7cqw #fff,0 .8cqw 0 rgba(0,0,0,.15);animation:pop .35s ease-out;z-index:25;pointer-events:none}
+.fr .num{width:34px;height:34px;margin:-17px 0 0 -17px;font-size:21px;box-shadow:0 0 0 3px #fff}
+.bignum{position:absolute;font-size:16cqw;color:var(--berry);text-shadow:.6cqw .6cqw 0 #fff;transform:translate(-50%,-50%);animation:pop .5s ease-out;z-index:25;pointer-events:none}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.bignum{animation:popc .5s ease-out}
+@keyframes popc{0%{transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.15)}100%{transform:translate(-50%,-50%) scale(1)}}
+.tap{position:absolute;border-radius:50%;transform:translate(-50%,-50%);z-index:18}
+.tap.hint::after{content:"👆";position:absolute;left:50%;top:60%;font-size:7cqw;animation:pt 1s ease-in-out infinite}
+.bub{position:absolute;background:#fff;border-radius:999px;padding:.5cqw 2cqw;font-size:4.2cqw;box-shadow:0 .5cqw 0 rgba(91,70,54,.18);white-space:nowrap;transform:translate(-50%,-100%);animation:popb .35s ease-out;z-index:28;pointer-events:none}
+@keyframes popb{0%{transform:translate(-50%,-100%) scale(.2)}70%{transform:translate(-50%,-100%) scale(1.1)}}
+.fr .bub2{position:absolute;top:2%;left:50%;transform:translate(-50%,-100%);background:#fff;border-radius:999px;padding:2px 12px;font-size:17px;box-shadow:0 3px 0 rgba(91,70,54,.18);white-space:nowrap;animation:popb .35s ease-out;z-index:5}
+.shake{animation:quake .35s linear infinite}
+@keyframes quake{25%{transform:translate(-1.2cqw,.6cqw) rotate(-.6deg)}50%{transform:translate(1cqw,-.6cqw)}75%{transform:translate(-.6cqw,-.8cqw) rotate(.5deg)}}
+
+/* win */
+.win{position:fixed;inset:0;background:rgba(91,70,54,.45);display:grid;place-items:center;z-index:60;padding:16px}
+.win .card{background:#fff;border-radius:32px;padding:18px 18px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 0 rgba(91,70,54,.2);display:flex;flex-direction:column;align-items:center;gap:8px;animation:pop .45s ease-out}
+.win h3{margin:0;font-size:clamp(28px,8vw,36px);color:var(--berry)}
+.win .stars{font-size:44px;letter-spacing:4px}
+.win .stars span{color:#e8dccd}.win .stars span.on{color:#ffc400;text-shadow:0 3px 0 #e0a800}
+.win .sticker{width:min(46vw,190px);height:min(46vw,190px);object-fit:contain;animation:spin .9s ease-out;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 6px 5px rgba(0,0,0,.22))}
+@keyframes spin{0%{transform:scale(.1) rotate(-200deg);opacity:0}70%{transform:scale(1.1) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.win .msg{font-size:18px;line-height:1.4;max-width:30ch}
+.win .row{display:flex;gap:10px;width:100%}
+.btn{flex:1;border-radius:999px;padding:13px;font-size:20px;background:#fff;box-shadow:var(--shadow);border:3px solid #f1e2d2}
+.btn.main{background:var(--berry);color:#fff;border-color:var(--berry);box-shadow:0 6px 0 var(--berry-d)}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:70;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* sticker book */
+.book{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{aspect-ratio:1;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(91,70,54,.1);display:grid;place-items:center;position:relative;overflow:hidden;border:3px dashed #f1e2d2}
+.slot img{width:92%;height:92%;object-fit:contain}
+.slot.off img{filter:brightness(0) opacity(.12)}
+.slot.on{border:3px solid var(--sun)}
+.slot.on img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.bookh{font-size:19px;margin:6px 0 0;display:flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+@media (min-width:700px) and (min-height:700px){.fr img{--lh:220px}}
+</style>
+<script src="voice.js"></script>
+</head><body>
+
+<section class="screen" id="home">
+  <div class="wrap">
+    <a class="hub" href="index.html" aria-label="กลับไปหน้ารวมเกม">‹ เกมทั้งหมด</a>
+    <div style="text-align:center"><div class="title">🔍 ภารกิจนักสืบจิ๋ว</div></div>
+    <div style="display:flex;justify-content:center"><span class="badge" id="hStars">⭐ 0</span></div>
+    <div class="chapters" id="chapters"></div>
+    <button class="bookbtn press" id="openBook" type="button">📒 สมุดสติกเกอร์ <span id="hStk" style="color:var(--soft)"></span></button>
+  </div>
+</section>
+
+<section class="screen" id="map" hidden>
+  <div class="wrap">
+    <div class="top">
+      <button class="round" id="mBack" type="button" aria-label="กลับหน้าแรก">🏠</button>
+      <h2 id="mTitle" style="font-size:clamp(24px,7vw,32px)"></h2>
+      <button class="round" id="mSay" type="button" aria-label="ฟังอีกครั้ง">🔊</button>
+    </div>
+    <div class="trail" id="trail"></div>
+  </div>
+</section>
+
+<section class="screen" id="play" hidden>
+  <div class="wrap">
+    <div class="top">
+      <button class="round" id="pBack" type="button" aria-label="กลับแผนที่">🗺️</button>
+      <div class="steps" id="steps"></div>
+      <button class="round" id="pSay" type="button" aria-label="ฟังอีกครั้ง">🔊</button>
+    </div>
+    <div class="stagebox"><div class="stage" id="stage"><img class="bg" id="bg" alt=""></div></div>
+    <div class="talk" id="talk"><span class="who">🦉</span><p id="talkTxt"></p></div>
+    <div class="tray" id="tray"></div>
+  </div>
+</section>
+
+<section class="screen" id="book" hidden>
+  <div class="wrap">
+    <div class="top">
+      <button class="round" id="bBack" type="button" aria-label="กลับหน้าแรก">🏠</button>
+      <h2 style="font-size:clamp(24px,7vw,32px)">📒 สมุดสติกเกอร์</h2>
+      <span style="width:52px"></span>
+    </div>
+    <div id="bookBody" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</section>
+
+<div class="win" id="win" hidden>
+  <div class="card">
+    <h3 id="wTitle">ไขคดีสำเร็จ!</h3>
+    <div class="stars" id="wStars"></div>
+    <img class="sticker" id="wSticker" alt="สติกเกอร์">
+    <div class="msg" id="wMsg"></div>
+    <div class="row">
+      <button class="btn" id="wMap" type="button">🗺️ แผนที่</button>
+      <button class="btn main" id="wNext" type="button">ไปต่อ ▶</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= chapters & cases ================= */
+const CH=[
+ {key:'math',name:'นักสืบคณิต',ico:'🔢',color:'#f3a23c',sub:'นับ รูปทรง ขนาด ลายเรียง สูงเตี้ย',say:'นักสืบคณิต ... ใช้การนับ รูปทรง และขนาด ไขคดีกัน ... เลือกข้อที่อยากเล่นเลย'},
+ {key:'sci',name:'นักสืบวิทย์',ico:'🔬',color:'#2f8fc9',sub:'ทดลองดูว่าเกิดอะไรขึ้น',sub2:'',say:'นักสืบวิทย์ ... ทดลองดูว่าเกิดอะไรขึ้น แล้วไขคดีกัน ... เลือกข้อที่อยากเล่นเลย'},
+ {key:'safe',name:'นักสืบปลอดภัย',ico:'🛟',color:'#4fb784',sub:'ฝึกเอาตัวรอด เมื่อเจอเรื่องอันตราย',say:'นักสืบปลอดภัย ... ฝึกเอาตัวรอดเวลาเจอเรื่องอันตราย ... เลือกข้อที่อยากเล่นเลย'},
+];
+const Q={};const IDS=[];
+function C(o){Q[o.id]=o;IDS.push(o.id);o.bg=`img/q/c${o.id}-scene.jpg`;return o}
+
+/* ---------- math ---------- */
+C({id:21,ch:'math',title:'ลูกโป่งหาย',names:['กระต่าย','หมี','ลิง','หมู'],ans:3,
+ fw:[339,385,439,432],fh:810,clue:[50,30,15],lens:[16,78],
+ intro:'งานวันเกิด ... ลูกโป่งที่ผูกไว้ที่เสาหายไปหมดเลย ... ใครเอาไปนะ ... มาเป็นนักสืบกัน ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... เชือกผูกลูกโป่งที่เสา ว่างเปล่าเลย',
+ ribbons:[[36,33],[50,33],[63,33]],sign:[49,70],
+ balloons:[[[76.5,26.6]],[[59.5,17.1],[83.7,24]],[[40.3,19.8],[58.9,9.1],[77.3,18],[86.3,30.7]],[[44.5,27.3],[62.7,17.2],[86.1,25.2]]],
+ lesson:'นับเชือกได้สามเส้น ... ลูกโป่งก็หายไปสามลูก ... น้องหมูถือลูกโป่งสามลูกพอดี'});
+C({id:22,ch:'math',title:'จิ๊กซอว์หายไป',names:['โคอาลา','จิ้งจอก','เพนกวิน','แมว'],ans:1,
+ fw:[415,378,392,381],fh:696,clue:[77,66,11],lens:[16,30],
+ intro:'แผ่นจิ๊กซอว์รูปทรง ขาดไปหนึ่งชิ้น ... ใครเอาไปนะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... ช่องที่ว่างเป็นรูปสามเหลี่ยม ... มีสามมุม',
+ hole:[77.4,65.6,17.6],shapes:[['circle','#f08a24','วงกลม'],['tri','#6cbf3a','สามเหลี่ยม'],['square','#2f7fe0','สี่เหลี่ยม'],['heart','#f2789a','หัวใจ']],
+ lesson:'ช่องสามเหลี่ยม ใส่ได้แค่ชิ้นสามเหลี่ยม ... น้องจิ้งจอกถือชิ้นสามเหลี่ยมอยู่'});
+C({id:23,ch:'math',title:'รองเท้าเล็กนิดเดียว',names:['หนู','ช้าง','ยีราฟ','ฮิปโป'],ans:0,
+ fw:[255,570,365,341],fh:886,clue:[58,77,8],lens:[18,30],
+ intro:'มีรองเท้าบู๊ตตกอยู่ในบ่อทราย ... ใครทำหล่นไว้นะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... รองเท้าบู๊ตสีแดง ... เล็กนิดเดียวเอง',
+ feet:[[70,96],[71,93],null,null],
+ lesson:'รองเท้าเล็กนิดเดียว ... เท้าน้องหนูก็เล็ก ใส่ได้พอดี ... ส่วนเท้าน้องช้างใหญ่ ใส่ไม่ได้'});
+C({id:24,ch:'math',title:'ธงหายไปหนึ่งผืน',names:['หมู','แกะ','เป็ด','สิงโต'],ans:2,
+ fw:[424,420,414,440],fh:707,clue:[65,30,9],lens:[16,78],
+ intro:'ธงงานเลี้ยงหายไปหนึ่งผืน ... ใครเอาไปนะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... ตรงนี้ธงหายไปหนึ่งผืน',
+ flags:[[11,'แดง'],[21,'เหลือง'],[32,'แดง'],[42,'เหลือง'],[53,'แดง']],gap:[65,23.5],
+ fcol:[['#e94b3c','แดง'],['#3d8be0','น้ำเงิน'],['#f7c62f','เหลือง'],['#5cb84a','เขียว']],
+ lesson:'ธงเรียงสี แดง เหลือง แดง เหลือง ... ช่องที่ว่างต้องเป็นสีเหลือง ... น้องเป็ดถือธงสีเหลือง'});
+C({id:25,ch:'math',title:'ขนมบนชั้นสูง',names:['หนู','เต่า','เพนกวิน','ยีราฟ'],ans:3,
+ fw:[255,240,240,373],fh:1002,clue:[76,11,8],lens:[18,78],
+ intro:'ขนมในโหลบนชั้นสูงหายไป ... ใครหยิบไปนะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... โหลขนมว่างเปล่า อยู่บนชั้นสูงมาก ๆ ... ไม่มีเก้าอี้ ไม่มีบันได',
+ meta:[[652,985],[672,987],[657,986],[11,990]],
+ lesson:'น้องยีราฟตัวสูงที่สุด ... เอื้อมถึงชั้นบนสุดได้ ... เพื่อนคนอื่นตัวเตี้ย เอื้อมไม่ถึง'});
+
+/* ---------- science ---------- */
+C({id:26,ch:'sci',title:'ไอติมละลาย',names:['แมว','เพนกวิน','หมี','ลิง'],ans:2,
+ fw:[370,372,361,393],fh:745,clue:[72,70,10],lens:[18,80],
+ intro:'บนม้านั่งกลางแดด มีไอติมสีชมพูเลอะเต็มเลย ... ใครนั่งตรงนี้นะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... ไอติมละลายเยิ้มเลย ... ทำไมไอติมถึงละลายนะ',
+ shade:[25,55],sunny:[62,55],
+ ask:'ใครนั่งม้านั่งกลางแดดนะ ... ดูไอติมของเพื่อน ๆ แล้วแตะเลือกเลย',
+ no:{0:'ไอติมของน้องแมวยังกลมดี ไม่ละลายเลย',1:'ไอติมของน้องเพนกวินยังกลมดี ไม่ละลายเลย',3:'ไอติมของน้องลิงยังกลมดี ไม่ละลายเลย'},
+ lesson:'แดดร้อน ทำให้ไอติมละลาย ... น้องหมีนั่งกลางแดด ไอติมเลยละลายเยิ้ม'});
+C({id:27,ch:'sci',title:'เงาลึกลับ',names:['แมว','กระต่าย','ลา','ช้าง'],ans:1,
+ clue:[69,30,13],lens:[22,76],
+ intro:'มีเงาลึกลับอยู่บนผนัง ... มีใครแอบอยู่หลังโซฟานะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... เงาบนผนัง ... มีหูยาวตั้งขึ้นสองข้าง ... ถือลูกโป่งกลม ๆ',
+ wall:[38,30,56],sh:[130,45],
+ shadowNo:{0:'นี่เงาของน้องแมว ... หูสั้นนิดเดียว ... ไม่เหมือนจ้ะ',2:'นี่เงาของน้องลา ... หูยาวก็จริง แต่ถือดอกไม้ ไม่ใช่ลูกโป่ง ... ไม่เหมือนจ้ะ',3:'นี่เงาของน้องช้าง ... หูใหญ่กาง ๆ มีงวงด้วย ... ไม่เหมือนจ้ะ'},
+ lesson:'ไฟส่องมา ทำให้เกิดเงา ... เงามีรูปร่างเหมือนของที่บังแสง ... เงาหูยาวถือลูกโป่ง คือน้องกระต่าย'});
+C({id:28,ch:'sci',title:'ตะปูหายไปไหน',names:['หมา','แมว','กระต่าย','หมี'],ans:0,
+ clue:[48,59,11],lens:[18,76],
+ intro:'ตะปูเหล็กในกล่องของคุณตาหายไปหมดเลย ... ใครเอาไปนะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... กล่องตะปูว่างเปล่า ... มีตะปูเรียงเป็นแถวไปทางขอบโต๊ะ เหมือนถูกดูดไป',
+ objs:[['nail',9,62,4.5,true,65],['clip',22,70,9,true,0],['spoon',32,57,11,false,-35],['duck',11,80,9,false,0],['nail',30,82,4.5,true,20]],mag:[44,88],
+ no:{1:'น้องแมวถือช้อนไม้ ช้อนไม้ดูดตะปูไม่ได้',2:'น้องกระต่ายถือเป็ดยาง เป็ดยางดูดตะปูไม่ได้',3:'น้องหมีถือตุ๊กตา ตุ๊กตาดูดตะปูไม่ได้'},
+ lesson:'แม่เหล็กดูดของที่ทำจากเหล็ก ... ตะปูเลยไปติดแม่เหล็กของน้องหมา'});
+C({id:29,ch:'sci',title:'ตุ๊กตาหิมะหายไป',names:['เพนกวิน','หมีขาว','พระอาทิตย์','กระต่าย'],ans:2,
+ clue:[57,63,15],lens:[16,80],
+ intro:'เมื่อเช้ามีตุ๊กตาหิมะตัวใหญ่ ... ตอนนี้หายไปแล้ว ... ใครทำนะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... เหลือแต่แครอท ผ้าพันคอ หมวก กับน้ำนองพื้น ... ไม่มีรอยเท้าเลย',
+ snow:[14,66],
+ no:{0:'น้องเพนกวินถือพลั่ว ... ถ้ามาตักหิมะ ต้องมีรอยเท้านะ',1:'น้องหมีขาวถือก้อนหิมะ ... ถ้ามาเอาหิมะ ต้องมีรอยเท้านะ',3:'น้องกระต่ายถือเลื่อน ... ถ้ามาเล่น ต้องมีรอยเท้านะ'},
+ lesson:'แดดร้อน ทำให้หิมะละลาย กลายเป็นน้ำ ... คุณพระอาทิตย์ทำให้ตุ๊กตาหิมะละลายหายไป'});
+C({id:30,ch:'sci',title:'ไข่ในตะกร้าผ้า',names:['แม่ไก่','หมา','แมว','วัว'],ans:0,
+ clue:[57,56,13],lens:[12,82],
+ intro:'ในตะกร้าผ้า มีของแปลก ๆ อยู่ ... ใครแอบมาวางไว้นะ ... ใช้แว่นขยายหาเบาะแสเลย',
+ clueSay:'เจอแล้ว ... ไข่สามฟอง กับขนนกหนึ่งเส้น',
+ babies:[['egg',''],['puppy','หมา ออกลูกเป็นตัว ... เป็นลูกหมาตัวเล็ก ๆ'],['kitten','แมว ออกลูกเป็นตัว ... เป็นลูกแมวตัวเล็ก ๆ'],['calf','วัว ออกลูกเป็นตัว ... เป็นลูกวัวตัวเล็ก ๆ']],
+ no:{1:'น้องหมาออกลูกเป็นตัว ไม่ออกไข่จ้ะ',2:'น้องแมวออกลูกเป็นตัว ไม่ออกไข่จ้ะ',3:'น้องวัวออกลูกเป็นตัว ไม่ออกไข่จ้ะ'},
+ lesson:'แม่ไก่ออกลูกเป็นไข่ และมีขนนก ... หมา แมว และวัว ออกลูกเป็นตัว'});
+
+/* ---------- safety ---------- */
+C({id:31,ch:'safe',title:'มีควันไฟ',names:['หมี','กระต่าย','ลิง','แมว'],ans:1,
+ clue:[27,13,12],lens:[55,86],
+ intro:'ในบ้านมีเสียงดังปิ๊บ ๆ ... เกิดอะไรขึ้นนะ ... ใช้แว่นขยายหาอันตรายเลย',
+ clueSay:'เจอแล้ว ... เครื่องเตือนควันไฟดังปิ๊บ ๆ ... มีควันลอยออกมาจากครัว',
+ ask:'มีควันไฟ ... เพื่อนคนไหนทำถูกต้อง ปลอดภัยที่สุดนะ ... แตะเลือกเลย',
+ no:{0:'แอบใต้ผ้าห่ม ผู้ใหญ่จะหาไม่เจอนะ ต้องรีบออกไปข้างนอก',2:'ไม่ต้องเอาของเล่นไปจ้ะ รีบออกไปข้างนอกก่อน',3:'ได้ยินเสียงเตือน ต้องรีบออกไป ไม่เล่นต่อนะ'},
+ why:'ถูกต้อง ... น้องกระต่ายก้มตัวต่ำ ปิดจมูก แล้วคลานออกไปข้างนอก ... เพราะควันลอยขึ้นข้างบน ข้างล่างหายใจง่ายกว่า',
+ smoke:60,ah:20,door:84,
+ lesson:'มีควันไฟ ให้ก้มต่ำ ปิดจมูก แล้วรีบออกไปข้างนอก ... ไม่แอบ ไม่กลับไปเอาของ'});
+C({id:32,ch:'safe',title:'คนแปลกหน้าชวน',names:['หมา','หมู','เป็ด','แมว'],ans:3,
+ clue:[25,45,12],lens:[55,86],
+ intro:'ที่สนามเด็กเล่น ... มีคนแปลก ๆ อยู่ใกล้ประตู ... ใช้แว่นขยายหาอันตรายเลย',
+ clueSay:'เจอแล้ว ... มีคนแปลกหน้า ใส่แว่นดำ ถืออมยิ้ม ชวนให้ไปขึ้นรถ',
+ ask:'คนแปลกหน้าชวนว่า มากินขนม ไปขึ้นรถกับลุงไหม ... เพื่อนคนไหนทำถูกนะ ... แตะเลือกเลย',
+ no:{0:'ไม่รับขนมจากคนแปลกหน้านะ',1:'ไม่รับของขวัญจากคนแปลกหน้านะ',2:'ห้ามขึ้นรถกับคนแปลกหน้าเด็ดขาดเลยนะ'},
+ why:'ถูกต้อง ... น้องแมวพูดว่า ไม่ไป ... ไม่รับของ ไม่ไปกับคนแปลกหน้า แล้ววิ่งไปหาคุณแม่',
+ kit:[46,92],ah:24,mom:[85,68,17],wolfX:37,
+ lesson:'คนแปลกหน้าชวน ต้องพูดว่าไม่ ... ไม่รับของ ไม่ไปด้วย ... แล้ววิ่งไปหาพ่อแม่หรือคุณครู'});
+C({id:33,ch:'safe',title:'หม้อร้อนบนเตา',names:['เป็ด','ลิง','หมู','แมว'],ans:0,
+ clue:[11,47,11],lens:[70,86],
+ intro:'ในครัวมีเสียงปุด ๆ ... ไม่มีผู้ใหญ่อยู่เลย ... ใช้แว่นขยายหาอันตรายเลย',
+ clueSay:'เจอแล้ว ... หม้อบนเตากำลังเดือด ควันลอยฉุย ร้อนมาก',
+ ask:'หม้อบนเตาร้อนมาก ... เพื่อนคนไหนทำถูกนะ ... แตะเลือกเลย',
+ no:{1:'ห้ามจับหม้อร้อนนะ มือจะโดนลวก',2:'ห้ามปีนเก้าอี้ไปคนหม้อเองนะ อันตราย',3:'ห้ามวิ่งเล่นในครัวตอนเปิดเตานะ'},
+ why:'ถูกต้อง ... น้องเป็ดยืนห่าง ๆ แล้วเรียกผู้ใหญ่มาช่วย ... ของร้อนจับไม่ได้ จะโดนลวก',
+ hot:[12,56,42],start:[34,93],ah:22,safeX:62,
+ lesson:'ของร้อน ห้ามจับ ... ยืนห่าง ๆ แล้วเรียกผู้ใหญ่มาช่วยนะ'});
+C({id:34,ch:'safe',title:'หลงทางในห้าง',names:['ฮิปโป','กระต่าย','หมี','หมา'],ans:2,
+ clue:[19,70,11],lens:[45,86],
+ intro:'ในห้างสรรพสินค้า ... มีใครร้องไห้อยู่นะ ... ใช้แว่นขยายหาเลย',
+ clueSay:'เจอแล้ว ... น้องเจี๊ยบหลงทาง หาคุณแม่ไม่เจอ',
+ ask:'ถ้าหลงทางในห้าง ... เพื่อนคนไหนทำถูกนะ ... แตะเลือกเลย',
+ no:{0:'อย่าวิ่งออกไปนอกห้างคนเดียวนะ อันตราย',1:'แอบในราวเสื้อ คุณแม่จะหาไม่เจอนะ',3:'ห้ามไปกับคนแปลกหน้านะ'},
+ why:'ถูกต้อง ... น้องหมีไปบอกพี่พนักงานที่มีป้ายชื่อ ให้ช่วยประกาศเรียกคุณแม่',
+ staff:[[82,35,11],[59,40,10]],chick:[19,72],
+ lesson:'ถ้าหลงทาง อย่าวิ่งออกไป อย่าแอบ อย่าไปกับคนแปลกหน้า ... ให้บอกพี่พนักงานที่มีป้ายชื่อนะ'});
+C({id:35,ch:'safe',title:'บอลลอยกลางสระ',names:['หมู','ลิง','แมว','หมี'],ans:1,
+ clue:[25,54,9],lens:[72,86],
+ intro:'ที่สวนสาธารณะ ... ลูกบอลของน้อง ๆ หายไปไหนนะ ... ใช้แว่นขยายหาเลย',
+ clueSay:'เจอแล้ว ... ลูกบอลลอยไปกลางสระน้ำ ... น้ำลึกด้วย',
+ ask:'บอลลอยไปกลางสระ ไม่มีผู้ใหญ่อยู่ใกล้ ๆ ... เพื่อนคนไหนทำถูกนะ ... แตะเลือกเลย',
+ no:{0:'ห้ามเดินลงน้ำเองนะ น้ำลึก อาจจมน้ำได้',2:'ห้ามชะโงกไปที่ขอบสระนะ อาจลื่นตกน้ำ',3:'ห้ามลงน้ำคนเดียว ถึงจะมีห่วงยางก็อันตรายนะ'},
+ why:'ถูกต้อง ... น้องลิงยืนห่างจากน้ำ แล้วไปเรียกผู้ใหญ่มาช่วย',
+ start:[70,93],ah:24,goat:[86,58,17],waterX:57,ball:[25,54],ballTo:[60,62],water:'#add2ec',
+ lesson:'ห้ามลงน้ำเอง ห้ามชะโงกริมน้ำ ... ให้ยืนห่าง ๆ แล้วเรียกผู้ใหญ่มาช่วยนะ'});
+C({id:36,ch:'safe',title:'แผ่นดินไหว',names:['ยีราฟ','แฮมสเตอร์','เพนกวิน','โคอาลา'],ans:3,
+ clue:[83,33,11],lens:[40,86],
+ intro:'อยู่ ๆ ห้องก็สั่นไปหมด ... เกิดอะไรขึ้นนะ ... ใช้แว่นขยายหาอันตรายเลย',
+ clueSay:'เจอแล้ว ... หนังสือหล่นจากชั้น โคมไฟแกว่งไปมา ... แผ่นดินไหว',
+ ask:'แผ่นดินไหว พื้นสั่น ... เพื่อนคนไหนทำถูกนะ ... แตะเลือกเลย',
+ no:{0:'อย่ายืนใกล้หน้าต่างนะ กระจกอาจแตกได้',1:'อย่าปีนขึ้นเก้าอี้นะ จะตกลงมา',2:'อย่าวิ่งลงบันไดตอนพื้นสั่นนะ จะล้มได้'},
+ why:'ถูกต้อง ... น้องโคอาลามุดใต้โต๊ะ ป้องหัว แล้วเกาะขาโต๊ะไว้ ... หมอบ ป้อง เกาะ',
+ under:[50,87],ah:24,
+ lesson:'แผ่นดินไหว ให้หมอบ ป้อง เกาะ ... มุดใต้โต๊ะแข็ง ๆ ป้องหัว แล้วเกาะขาโต๊ะไว้'});
+
+const META={"32": {"fw": [352, 323, 528, 331], "fh": 574, "hf": [[29, 557], [12, 555], [85, 522], [30, 562]]}, "31": {"fw": [388, 396, 332, 402], "fh": 548, "hf": [[177, 527], [96, 513], [12, 527], [87, 536]]}, "35": {"fw": [370, 343, 453, 373], "fh": 515, "hf": [[49, 498], [39, 490], [105, 501], [12, 503]]}, "28": {"fw": [414, 395, 376, 378], "fh": 791, "hf": [[143, 779], [132, 777], [12, 777], [113, 778]]}, "25": {"fw": [255, 240, 240, 373], "fh": 1002, "hf": [[652, 985], [672, 987], [657, 986], [11, 990]]}, "23": {"fw": [255, 570, 365, 341], "fh": 886, "hf": [[531, 858], [91, 874], [12, 867], [227, 869]]}, "24": {"fw": [424, 420, 414, 440], "fh": 707, "hf": [[43, 691], [12, 692], [57, 695], [14, 694]]}, "34": {"fw": [359, 360, 399, 403], "fh": 509, "hf": [[61, 488], [100, 485], [60, 492], [12, 497]]}, "36": {"fw": [421, 296, 355, 463], "fh": 539, "hf": [[12, 522], [29, 523], [41, 527], [113, 521]]}, "26": {"fw": [370, 372, 361, 393], "fh": 745, "hf": [[27, 698], [20, 697], [12, 733], [35, 701]]}, "27": {"fw": [375, 364, 373, 413], "fh": 711, "hf": [[13, 698], [15, 698], [35, 699], [12, 698]]}, "22": {"fw": [415, 378, 392, 381], "fh": 696, "hf": [[44, 683], [12, 684], [37, 684], [27, 684]]}, "29": {"fw": [378, 377, 488, 376], "fh": 787, "hf": [[171, 773], [127, 774], [149, 775], [12, 771]]}, "21": {"fw": [339, 385, 439, 432], "fh": 810, "hf": [[148, 797], [73, 798], [12, 797], [78, 797]]}, "30": {"fw": [401, 405, 377, 401], "fh": 696, "hf": [[12, 684], [60, 683], [49, 681], [40, 682]]}, "33": {"fw": [278, 439, 336, 423], "fh": 538, "hf": [[61, 517], [72, 515], [12, 526], [78, 514]]}};
+for(const id in META){if(Q[id]){Q[id].fw=META[id].fw;Q[id].fh=META[id].fh;Q[id].hf=META[id].hf}}
+
+/* ================= case scripts ================= */
+const CASEFN={};
+const SHAPE={
+ circle:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="4"/><circle cx="36" cy="34" r="12" fill="rgba(255,255,255,.35)"/></svg>`,
+ tri:c=>`<svg viewBox="0 0 100 91"><path d="M50 5 L95 86 L5 86 Z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="5" stroke-linejoin="round"/><path d="M50 22 L62 44 L40 44Z" fill="rgba(255,255,255,.3)"/></svg>`,
+ square:c=>`<svg viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" rx="10" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="5"/><rect x="16" y="16" width="26" height="16" rx="6" fill="rgba(255,255,255,.3)"/></svg>`,
+ heart:c=>`<svg viewBox="0 0 100 92"><path d="M50 88 C10 60 2 38 12 20 C22 4 44 6 50 24 C56 6 78 4 88 20 C98 38 90 60 50 88Z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="5" stroke-linejoin="round"/></svg>`};
+const FLAG=c=>`<svg viewBox="0 0 100 150"><path d="M4 4 L96 4 L50 146 Z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="5" stroke-linejoin="round"/></svg>`;
+/* where a friend in the tray is, as stage % (can be below the stage) */
+function friendStagePt(k){const el=friends()[k];const {cx,cy}=centerOf(el.querySelector('img'));return toStage(cx,cy)}
+async function intro(c){lineup(c);await sayP(c.intro);await hunt(c);await sayP(c.clueSay)}
+
+/* 21 — count the ribbons, then count each friend's balloons */
+CASEFN[21]=async c=>{await intro(c);setStep(1);
+  await sayP('มานับเชือกกัน ... แตะที่เชือกทีละเส้นนะ');
+  const left=c.ribbons.map((p,i)=>({p,i,el:tapSpot(p[0],p[1],7,i===0)}));let n=0;
+  await new Promise((res,rej)=>{const tk=token;left.forEach(o=>o.el.addEventListener('click',e=>{e.stopPropagation();if(o.done||tk!==token)return;o.done=true;n++;
+      left.forEach(x=>x.el.classList.remove('hint'));SND.pop();ab(String(n),o.p[0],o.p[1]-14,'num');say(NUMW[n]);if(n===c.ribbons.length)setTimeout(()=>tk===token?res():rej(STOP),900*SPD)}));cleanups.push(()=>{})});
+  left.forEach(o=>o.el.remove());
+  const bn=ab('3',c.sign[0],c.sign[1],'bignum');SND.ding();
+  await sayP('เชือกมี สาม เส้น ... ลูกโป่งหายไป สาม ลูก');
+  setStep(2);await sayP('ใครถือลูกโป่ง สาม ลูกนะ ... แตะที่เพื่อน แล้วมานับลูกโป่งกัน');
+  const frs=friends();
+  for(;;){const k=await pickFriend();const el=frs[k];el.querySelectorAll('.num').forEach(x=>x.remove());const B=c.balloons[k];
+    for(let i=0;i<B.length;i++){numOn(el,B[i][0],B[i][1],i+1);SND.pop();await sayP(NUMW[i+1])}
+    if(B.length===3){el.classList.add('yes');SND.ding();react(el,'แหะ ๆ');await sayP('ใช่แล้ว ... น้องหมูมีลูกโป่ง สาม ลูก ... เท่ากับเชือกสามเส้นพอดีเลย');return}
+    mist++;SND.boo();await sayP('น้อง'+c.names[k]+'มีลูกโป่ง '+NUMW[B.length]+' ลูก ... '+(B.length<3?'น้อยกว่าสาม':'มากกว่าสาม')+' ... ไม่ใช่จ้ะ ... ลองนับของเพื่อนคนอื่นนะ');
+    el.querySelectorAll('.num').forEach(x=>x.remove())}};
+
+/* 22 — try each friend's block in the triangle hole */
+CASEFN[22]=async c=>{await intro(c);setStep(1);
+  const [hx,hy,hw]=c.hole;
+  await sayP('เพื่อน ๆ ถือชิ้นจิ๊กซอว์คนละชิ้น ... ลากเพื่อนขึ้นไปที่ช่องว่าง หรือแตะที่เพื่อน ... แล้วลองใส่ดูนะ');
+  await friendAct(async(k)=>{const [sh,col,nm]=c.shapes[k];const st=friendStagePt(k);
+    const el=ab(SHAPE[sh](col),Math.max(5,Math.min(95,st.x)),Math.min(st.y,110),'',hw*.62);el.style.zIndex=26;SND.whoosh();
+    await glide(el,hx,hy+(sh==='tri'?1:0),650);
+    if(sh==='tri'){el.animate([{width:hw*.62+'cqw'},{width:hw+'cqw'}],{duration:300*SPD,fill:'forwards'});await wait(320);SND.ding();sparkle(hx,hy,9);
+      const fr=friends()[k];fr.classList.add('yes');react(fr,'แหะ ๆ');await sayP('พอดีเป๊ะ ... ชิ้นสามเหลี่ยม ใส่ช่องสามเหลี่ยมได้พอดี ... เป็นของน้องจิ้งจอกนี่เอง');return true}
+    el.animate([{transform:'translate(-50%,-50%) rotate(0)'},{transform:'translate(-50%,-50%) rotate(-12deg)'},{transform:'translate(-50%,-50%) rotate(12deg)'},{transform:'translate(-50%,-50%) rotate(0)'}],{duration:500*SPD,iterations:2});
+    SND.boo();mist++;await sayP('ชิ้น'+nm+' ... ใส่ช่องสามเหลี่ยมไม่ได้จ้ะ');
+    await glide(el,st.x,Math.min(st.y,115),450);el.remove();return false})};
+
+/* 23 — try the tiny boot on everyone's feet */
+CASEFN[23]=async c=>{await intro(c);setStep(1);
+  const [tool]=toolTray([{img:'img/q/p-boot.webp',n:'รองเท้าที่เจอ'}]);
+  await sayP('ลองเอารองเท้าไปใส่ให้เพื่อน ๆ ดูสิ ... ลากรองเท้าไปที่เพื่อนเลย ... หรือแตะเพื่อนก็ได้');
+  const tk=token;
+  const tryOn=async k=>{const fr=friends()[k];
+    if(!c.feet[k]){SND.boo();mist++;react(fr,'👟👟');await sayP('น้อง'+c.names[k]+'ใส่รองเท้าครบสองข้างแล้วจ้ะ');return false}
+    const [px,py]=c.feet[k];const img=fr.querySelector('img');const b=document.createElement('img');b.src='img/q/p-boot.webp';b.className='ab';b.style.position='absolute';
+    const bw=friends()[0].querySelector('img').clientWidth*.38;b.style.width=bw+'px';b.style.height='auto';b.style.left=(img.offsetLeft+img.clientWidth*px/100)+'px';b.style.top=(img.offsetTop+img.clientHeight*py/100-bw*.45)+'px';b.style.zIndex=4;fr.appendChild(b);
+    if(k===0){SND.ding();fr.classList.add('yes');react(fr,'แหะ ๆ');await sayP('พอดีเป๊ะ ... รองเท้าเล็ก ใส่เท้าเล็กของน้องหนูได้พอดี ... น้องหนูทำหล่นไว้นี่เอง');return true}
+    b.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-50%) rotate(-15deg)'},{transform:'translate(-50%,-50%) rotate(15deg)'},{transform:'translate(-50%,-50%)'}],{duration:450*SPD,iterations:2});
+    SND.boo();mist++;await sayP('เท้าน้องช้างใหญ่มาก ... รองเท้าเล็กไป ใส่ไม่ได้จ้ะ');b.remove();return false};
+  await new Promise((res,rej)=>{
+    friends().forEach(fr=>{const k=+fr.dataset.k;fr.addEventListener('click',async()=>{if(busy||tk!==token)return;busy=true;try{if(await tryOn(k)){res()}}catch(e){rej(e)}finally{busy=false}})});
+    draggable(tool,{ghost:'img/q/p-boot.webp',size:90,onTap:async()=>{say('ลากรองเท้าไปที่เท้าของเพื่อนนะ')},
+      onDrop:async(cx,cy)=>{const fr=friendAt(cx,cy);if(!fr)return false;const ok=await tryOn(+fr.dataset.k);if(ok){tool.classList.add('used');res()}return ok}})});
+  if(tk!==token)throw STOP};
+
+/* 24 — read the colour pattern, then try each friend's flag in the gap */
+CASEFN[24]=async c=>{await intro(c);setStep(1);
+  await sayP('มาดูสีธงกัน');
+  for(const [x,nm] of c.flags){const r=ring(x,30,5);SND.pop();await sayP(nm);r.remove()}
+  const q=bub(c.gap[0],c.gap[1]+12,'❓');SND.ding();
+  await sayP('ต่อไปเป็นสีอะไรนะ ... ลากเพื่อนขึ้นไปใส่ธงในช่องว่าง หรือแตะที่เพื่อนก็ได้');q.remove();
+  await friendAct(async(k)=>{const [col,nm]=c.fcol[k];const st=friendStagePt(k);const el=ab(FLAG(col),Math.max(5,Math.min(95,st.x)),Math.min(st.y,110),'',9.5);el.style.zIndex=26;SND.whoosh();
+    await glide(el,c.gap[0],c.gap[1]+7.5,650);
+    if(k===c.ans){SND.ding();sparkle(c.gap[0],c.gap[1]+6,8);const fr=friends()[k];fr.classList.add('yes');react(fr,'แหะ ๆ');
+      await sayP('ใช่เลย ... แดง เหลือง แดง เหลือง แดง เหลือง ... ลายเรียงกันสวยแล้ว ... น้องเป็ดเอาธงสีเหลืองไปนี่เอง');return true}
+    SND.boo();mist++;await sayP(k===0?'แดง ต่อกับ แดง ... ไม่ใช่ลายนี้จ้ะ':('ธงสี'+nm+' ไม่มีในลายนี้เลยจ้ะ'));
+    await glide(el,c.gap[0],120,500,'ease-in');el.remove();return false})};
+
+/* 25 — who can reach the top shelf? */
+CASEFN[25]=async c=>{await intro(c);setStep(1);
+  await sayP('ลองให้เพื่อน ๆ มายืนใต้ชั้น แล้วเอื้อมดูสิ ... ลากเพื่อนขึ้นไป หรือแตะที่เพื่อนก็ได้');
+  const S=82; /* stage-height % that the giraffe's full body takes */
+  await friendAct(async(k)=>{const [hd,ft]=c.meta[k];const bodyH=(ft-hd)/c.fh;const scale=S/((c.meta[3][1]-c.meta[3][0])/c.fh);
+    const pieceH=scale; /* % of stage height for the whole cutout */
+    const im=document.createElement('img');im.src=`img/q/c${c.id}-f${k+1}.webp`;im.className='ab';
+    const hPx=SH()*pieceH/100;im.style.height=hPx+'px';im.style.width='auto';im.style.left='77%';
+    const feetY=96, topY=feetY-(ft/c.fh)*pieceH; im.style.top=(topY+pieceH/2)+'%';im.style.zIndex=12;stage.appendChild(im);
+    const headY=feetY-bodyH*pieceH;
+    await wait(300);
+    if(k===3){im.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-53%)'},{transform:'translate(-50%,-50%)'}],{duration:500*SPD});await wait(500);
+      SND.ding();sparkle(76,12,9);const fr=friends()[k];fr.classList.add('yes');react(fr,'แหะ ๆ');await sayP('ถึงแล้ว ... น้องยีราฟตัวสูงที่สุด เอื้อมถึงโหลขนมบนชั้นบนสุดเลย');return true}
+    for(let j=0;j<2;j++){SND.pop();await im.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-50%,-62%)'},{transform:'translate(-50%,-50%)'}],{duration:520*SPD,easing:'ease-out'}).finished}
+    const b=bub(77,Math.max(8,headY-2),'ฮึบ! ไม่ถึง 😣');SND.boo();mist++;
+    await sayP('น้อง'+c.names[k]+'ตัวเตี้ย ... กระโดดแล้วก็ยังเอื้อมไม่ถึงจ้ะ');b.remove();im.remove();return false})};
+
+/* 26 — experiment: ice cream in the sun and in the shade */
+CASEFN[26]=async c=>{await intro(c);setStep(1);
+  const tools=toolTray([{img:'img/q/p-icecream.webp',n:'ไอติม'},{img:'img/q/p-icecream.webp',n:'ไอติม'}]);
+  await sayP('มาทดลองกัน ... ลากไอติมไปวางบนม้านั่งในร่ม ... กับม้านั่งกลางแดด ... แล้วดูว่าเกิดอะไรขึ้น');
+  let didSun=false,didShade=false;const tk=token;
+  await new Promise((res,rej)=>{tools.forEach(t=>draggable(t,{ghost:'img/q/p-icecream.webp',size:80,onTap:async()=>say('ลากไอติมไปวางบนม้านั่งนะ'),
+    onDrop:async(cx,cy)=>{const p=toStage(cx,cy);if(!p.inside)return false;const sun=p.x>50;if(sun?didSun:didShade){say(sun?'วางกลางแดดไปแล้วจ้ะ ลองในร่มบ้าง':'วางในร่มไปแล้วจ้ะ ลองกลางแดดบ้าง');return false}
+      const pos=sun?c.sunny:c.shade;const im=document.createElement('img');im.className='ab';im.src='img/q/p-icecream.webp';im.style.width='13cqw';im.style.left=pos[0]+'%';im.style.top=pos[1]+'%';im.style.zIndex=12;stage.appendChild(im);t.classList.add('used');SND.pop();
+      if(sun){didSun=true;await sayP('วางกลางแดด ... ร้อนจัง ... ดูสิ');for(let i=0;i<3;i++){SND.drip();await wait(450)}
+        const pud=document.createElement('div');pud.className='ab';Object.assign(pud.style,{left:pos[0]+'%',top:(pos[1]+11)+'%',width:'2cqw',height:'1cqw',borderRadius:'50%',background:'radial-gradient(#f7a8c4,#ee7fa8)',zIndex:11});stage.appendChild(pud);
+        pud.animate([{width:'2cqw',height:'1cqw'},{width:'16cqw',height:'4cqw'}],{duration:1800*SPD,fill:'forwards'});
+        const m=document.createElement('img');m.className='ab';m.src='img/q/p-melt.webp';m.style.width='13cqw';m.style.left=pos[0]+'%';m.style.top=pos[1]+'%';m.style.zIndex=13;m.style.opacity=0;stage.appendChild(m);
+        m.animate([{opacity:0},{opacity:1}],{duration:900*SPD,fill:'forwards'});im.animate([{opacity:1},{opacity:0}],{duration:900*SPD,fill:'forwards'});await wait(950);
+        await sayP('ไอติมละลายเยิ้มเลย ... เพราะแดดร้อน')}
+      else{didShade=true;await sayP('วางในร่ม ... อากาศเย็น ... ไอติมยังกลมดี ไม่ละลาย')}
+      if(didSun&&didShade)tk===token?res():rej(STOP);return true}}))});
+  await sayP('แดดร้อน ทำให้ไอติมละลาย ... ในร่มเย็น ไอติมไม่ละลาย');
+  $('tray').querySelector('.tools')?.remove();fitLine(c);
+  await accuse(c)};
+
+/* 27 — shine the torch on each friend and compare shadows */
+CASEFN[27]=async c=>{await intro(c);setStep(1);
+  toolTray([{emo:'🔦',n:'ไฟฉาย'}]);
+  await sayP('ไฟส่องมาที่ไหน ก็เกิดเงาตรงนั้น ... ลองส่องไฟฉายที่เพื่อน ๆ ดูสิ ... แตะที่เพื่อนได้เลย');
+  const wall=document.createElement('div');wall.className='ab';Object.assign(wall.style,{left:c.wall[0]+'%',top:'0',width:c.wall[1]+'cqw',height:c.wall[2]+'%',transform:'translateX(-50%)',overflow:'hidden',zIndex:8});stage.appendChild(wall);
+  const tk=token;
+  await friendAct(async(k)=>{wall.innerHTML='';const fl=document.createElement('div');Object.assign(fl.style,{position:'absolute',inset:'0',background:'radial-gradient(closest-side,rgba(255,240,190,.8),transparent)'});wall.appendChild(fl);
+    fl.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:700*SPD});SND.whoosh();
+    const im=document.createElement('img');im.src=`img/q/c${c.id}-f${k+1}.webp`;Object.assign(im.style,{position:'absolute',left:'50%',bottom:(-c.sh[1])+'%',height:c.sh[0]+'%',transform:'translateX(-50%)',filter:'brightness(0) blur(1px)',opacity:0});
+    wall.appendChild(im);im.animate([{opacity:0},{opacity:.6}],{duration:700*SPD,fill:'forwards'});await wait(750);
+    if(k===c.ans){SND.ding();sparkle(c.wall[0],25,8);const fr=friends()[k];fr.classList.add('yes');react(fr,'แหะ ๆ');
+      await sayP('เหมือนเป๊ะเลย ... หูยาวตั้งสองข้าง ถือลูกโป่งกลม ... เงานี้เป็นของน้องกระต่าย');return true}
+    SND.boo();mist++;await sayP(c.shadowNo[k]);return false})};
+
+/* 28 — drag the magnet over the bench: only iron things jump to it */
+CASEFN[28]=async c=>{await intro(c);setStep(1);
+  const objs=c.objs.map(o=>{const im=document.createElement('img');im.src=`img/q/p-${o[0]}.webp`;im.className='ab';Object.assign(im.style,{left:o[1]+'%',top:o[2]+'%',width:o[3]+'cqw',zIndex:11,transform:`translate(-50%,-50%) rotate(${o[5]||0}deg)`});stage.appendChild(im);return {el:im,name:o[0],x:o[1],y:o[2],metal:o[4]}});
+  const mg=document.createElement('img');mg.src='img/q/p-magnet.webp';mg.className='ab';Object.assign(mg.style,{left:c.mag[0]+'%',top:c.mag[1]+'%',width:'16cqw',zIndex:14,touchAction:'none',pointerEvents:'auto',cursor:'grab'});stage.appendChild(mg);
+  const box=document.createElement('div');box.className='ab';Object.assign(box.style,{left:c.mag[0]+'%',top:c.mag[1]+'%',width:'16cqw',height:'16cqw',zIndex:13});stage.appendChild(box);
+  const hand=ab('👆',c.mag[0]+4,c.mag[1]+8,'');hand.style.fontSize='7cqw';hand.style.zIndex=15;hand.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-80%,-80%)'}],{duration:800,iterations:Infinity,direction:'alternate'});
+  await sayP('นี่คือแม่เหล็ก ... ลากแม่เหล็กไปใกล้ ๆ ของบนโต๊ะ ... ดูซิว่าอะไรติดบ้าง');
+  const tk=token;let p={x:c.mag[0],y:c.mag[1]},said={};let stuck=0;const need=objs.filter(o=>o.metal).length;
+  await new Promise((res,rej)=>{let drag=false;
+    const down=e=>{drag=true;hand.remove();try{mg.setPointerCapture(e.pointerId)}catch(_){};e.preventDefault()};
+    const mv=e=>{if(!drag)return;const q=toStage(e.clientX,e.clientY);p={x:Math.max(5,Math.min(95,q.x)),y:Math.max(6,Math.min(94,q.y))};mg.style.left=box.style.left=p.x+'%';mg.style.top=box.style.top=p.y+'%';
+      objs.forEach(o=>{if(o.done)return;const d=dist(p,{x:o.x,y:o.y});
+        if(o.metal&&d<13){o.done=true;stuck++;SND.stick();o.el.style.zIndex=13;const ox=(stuck%2?-3.5:3.5),oy=6+Math.floor((stuck-1)/2)*2;
+          o.el.animate([{left:o.x+'%',top:o.y+'%'},{left:(p.x+ox)+'%',top:(p.y+oy)+'%'}],{duration:250*SPD,fill:'forwards'});
+          setTimeout(()=>{if(tk!==token)return;o.el.getAnimations().forEach(a=>a.cancel());o.el.remove();const a2=document.createElement('img');a2.src=o.el.src;Object.assign(a2.style,{position:'absolute',width:(o.name==='nail'?30:45)+'%',left:(50+ox*5)+'%',top:(78+oy*2)+'%',transform:`translate(-50%,-50%) rotate(${ox>0?20:-20}deg)`});box.appendChild(a2)},260*SPD);
+          say(o.name==='nail'?'ติ๊ง ... ตะปูเหล็กติดแม่เหล็ก':'ติ๊ง ... คลิปเหล็กติดแม่เหล็ก');
+          if(stuck===need)setTimeout(()=>{drag=false;tk===token?res():rej(STOP)},900*SPD)}
+        else if(!o.metal&&d<11&&!said[o.name]){said[o.name]=1;o.el.animate([{transform:'translate(-50%,-50%) rotate(0)'},{transform:'translate(-50%,-50%) rotate(-10deg)'},{transform:'translate(-50%,-50%) rotate(10deg)'},{transform:'translate(-50%,-50%) rotate(0)'}],{duration:400*SPD});
+          say(o.name==='spoon'?'ช้อนไม้ ... ไม่ติดแม่เหล็ก':'เป็ดยาง ... ไม่ติดแม่เหล็ก')}})};
+    const up=()=>{drag=false};
+    mg.addEventListener('pointerdown',down);mg.addEventListener('pointermove',mv);mg.addEventListener('pointerup',up);
+    cleanups.push(()=>{mg.removeEventListener('pointerdown',down);mg.removeEventListener('pointermove',mv);mg.removeEventListener('pointerup',up)});
+    if(SPD<1){setTimeout(()=>{objs.forEach(o=>{if(o.metal){o.done=true}});res()},80)}
+  });
+  await sayP('แม่เหล็กดูดได้แต่ของที่ทำจากเหล็ก ... ตะปูกับคลิปเป็นเหล็ก เลยติดแม่เหล็ก ... ช้อนไม้กับเป็ดยาง ไม่ติด');
+  await accuse(c,'ตะปูในกล่องหายไป เพราะถูกแม่เหล็กดูดไป ... ใครถือแม่เหล็กอยู่นะ ... แตะเลือกเลย')};
+
+/* 29 — move the sun over a snowman and watch it melt */
+CASEFN[29]=async c=>{await intro(c);setStep(1);
+  const sm=document.createElement('img');sm.src='img/q/p-snowman.webp';sm.className='ab';Object.assign(sm.style,{left:c.snow[0]+'%',top:c.snow[1]+'%',width:'18cqw',zIndex:11,transformOrigin:'50% 100%'});stage.appendChild(sm);
+  const pd=document.createElement('div');pd.className='ab';Object.assign(pd.style,{left:c.snow[0]+'%',top:(c.snow[1]+9)+'%',width:'4cqw',height:'1.5cqw',borderRadius:'50%',background:'radial-gradient(#cfe9ff,#9fd0f0)',opacity:.85,zIndex:10});stage.appendChild(pd);
+  const [tool]=toolTray([{img:`img/q/c${c.id}-f${c.ans+1}.webp`,n:'พระอาทิตย์'}]);
+  await sayP('มาทดลองกัน ... นี่คือตุ๊กตาหิมะตัวใหม่ ... ลากคุณพระอาทิตย์ขึ้นไปบนฟ้า ใกล้ ๆ ตุ๊กตาหิมะ ... หรือแตะที่พระอาทิตย์ก็ได้');
+  const tk=token;
+  const melt=async()=>{const sun=document.createElement('img');sun.src=`img/q/c${c.id}-f${c.ans+1}.webp`;sun.className='ab';Object.assign(sun.style,{left:c.snow[0]+'%',top:'16%',height:'30%',zIndex:12});stage.appendChild(sun);
+    sun.animate([{transform:'translate(-50%,-50%) scale(.5)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:500*SPD,fill:'forwards'});tool.classList.add('used');
+    await sayP('แดดร้อน ๆ ส่องลงมา ... ดูสิ');
+    for(let i=1;i<=4;i++){SND.drip();sm.animate([{transform:`translate(-50%,-50%) scaleY(${1-(i-1)*.24})`},{transform:`translate(-50%,-50%) scaleY(${1-i*.24})`}],{duration:700*SPD,fill:'forwards'});
+      pd.animate([{width:(4+(i-1)*4)+'cqw',height:(1.5+(i-1)*1.2)+'cqw'},{width:(4+i*4)+'cqw',height:(1.5+i*1.2)+'cqw'}],{duration:700*SPD,fill:'forwards'});await wait(750)}
+    sm.animate([{opacity:1},{opacity:0}],{duration:400*SPD,fill:'forwards'});await wait(400);
+    await sayP('ตุ๊กตาหิมะละลาย กลายเป็นน้ำแล้ว ... เพราะแดดร้อน');return true};
+  await new Promise((res,rej)=>{draggable(tool,{ghost:tool.querySelector('img').src,size:110,onTap:async()=>{if(await melt())tk===token?res():rej(STOP);return true},
+    onDrop:async(cx,cy)=>{const p=toStage(cx,cy);if(!p.inside)return false;if(await melt())tk===token?res():rej(STOP);return true}})});
+  $('tray').querySelector('.tools')?.remove();fitLine(c);
+  await accuse(c,'แล้วใครทำให้ตุ๊กตาหิมะตัวแรกหายไปนะ ... แตะเลือกเลย')};
+
+/* 30 — whose baby comes from an egg? */
+CASEFN[30]=async c=>{await intro(c);setStep(1);
+  await sayP('ลูกของเพื่อน ๆ เกิดมาเป็นแบบไหนนะ ... แตะที่เพื่อนทีละคน ดูลูกของเพื่อนกัน');
+  const seen=new Set();const card=document.createElement('div');card.className='ab';Object.assign(card.style,{left:'50%',top:'50%',width:'40cqw',height:'40cqw',borderRadius:'4cqw',background:'rgba(255,255,255,.92)',boxShadow:'0 1cqw 0 rgba(91,70,54,.15)',zIndex:20,display:'none',alignItems:'center',justifyContent:'center'});stage.appendChild(card);
+  await friendAct(async(k)=>{const b=c.babies[k];card.style.display='flex';card.innerHTML=`<img src="img/q/p-${b[0]}.webp" style="width:70%;height:70%;object-fit:contain">`;
+    card.animate([{transform:'translate(-50%,-50%) scale(.3)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:350*SPD,fill:'forwards'});SND.pop();
+    if(k===c.ans){await sayP('แม่ไก่ ... ออกลูกเป็นไข่');await wait(300);card.innerHTML=`<img src="img/q/p-chick.webp" style="width:70%;height:70%;object-fit:contain">`;SND.ding();await sayP('ไข่ฟักออกมา เป็นลูกเจี๊ยบ ... ตัวเหลืองน่ารัก')}
+    else await sayP(b[1]);
+    seen.add(k);card.style.display='none';
+    if(seen.size<4){say('แตะดูเพื่อนคนอื่นต่อเลย');return false}return true});
+  await accuse(c,'ในตะกร้ามีไข่ กับขนนก ... ใครมาวางไข่ไว้นะ ... แตะเลือกเลย')};
+
+/* ---------- safety helpers ---------- */
+/* put a friend's cutout on the stage: feet at (x,feetY)% , body height h% of stage height */
+function putFriend(c,k,x,feetY,h){const [hd,ft]=c.hf[k];const pieceH=h/((ft-hd)/c.fh);const im=document.createElement('img');im.src=`img/q/c${c.id}-f${k+1}.webp`;im.className='ab actor';
+  im.style.height=(SH()*pieceH/100)+'px';im.style.width='auto';const top=feetY-(ft/c.fh)*pieceH;im.style.left=x+'%';im.style.top=(top+pieceH/2)+'%';im.style.zIndex=16;im.style.pointerEvents='auto';im.style.touchAction='none';
+  im.dataset.ph=pieceH;im.dataset.off=(ft/c.fh)*pieceH-pieceH/2;stage.appendChild(im);return im}
+function moveActor(im,x,feetY){im.style.left=x+'%';im.style.top=(feetY-(+im.dataset.off))+'%'}
+/* drag an actor around the stage; check(p) returns 'ok' | 'bad' | null while dragging */
+function actorDrag(im,start,check,clamp){const tk=token;let p={x:start[0],y:start[1]};moveActor(im,p.x,p.y);
+  const hand=ab('👆',start[0]+3,start[1]-6,'');hand.style.fontSize='7cqw';hand.style.zIndex=17;hand.animate([{transform:'translate(-50%,-50%)'},{transform:'translate(-20%,-80%)'}],{duration:700,iterations:Infinity,direction:'alternate'});
+  return new Promise((res,rej)=>{let drag=false,cool=0;
+    const down=e=>{drag=true;hand.remove();try{im.setPointerCapture(e.pointerId)}catch(_){};e.preventDefault()};
+    const mv=e=>{if(!drag)return;const q=toStage(e.clientX,e.clientY);let np={x:Math.max(3,Math.min(97,q.x)),y:Math.max(10,Math.min(99,q.y+8))};if(clamp)np=clamp(np);p=np;moveActor(im,p.x,p.y);
+      const r=check(p);if(r==='ok'){drag=false;off();tk===token?res(p):rej(STOP)}else if(r==='bad'&&Date.now()>cool){cool=Date.now()+1800}};
+    const up=()=>{drag=false};
+    im.addEventListener('pointerdown',down);im.addEventListener('pointermove',mv);im.addEventListener('pointerup',up);
+    const off=()=>{im.removeEventListener('pointerdown',down);im.removeEventListener('pointermove',mv);im.removeEventListener('pointerup',up);hand.remove()};cleanups.push(off);
+    if(SPD<1)setTimeout(()=>{off();res(p)},60)})}
+function bigButton(label,cls){const tray=$('tray');let w=tray.querySelector('.tools');if(!w){w=document.createElement('div');w.className='tools';tray.prepend(w)}
+  w.innerHTML=`<button class="bigbtn go ${cls||''}" type="button">${label}</button>`;requestAnimationFrame(()=>cur&&fitLine(cur));const b=w.firstChild;
+  const tk=token;return new Promise((res,rej)=>{b.addEventListener('click',()=>{b.remove();requestAnimationFrame(()=>cur&&fitLine(cur));tk===token?res():rej(STOP)},{once:true})})}
+async function safeStart(c){lineup(c);await sayP(c.intro);await hunt(c);await sayP(c.clueSay);await accuse(c,c.ask);await sayP(c.why);setStep(2);friends().forEach((f,k)=>{if(k!==c.ans)f.classList.add('dim')})}
+
+/* 31 — smoke: crawl low to the open door */
+CASEFN[31]=async c=>{await safeStart(c);
+  const sm=document.createElement('div');sm.className='ab';Object.assign(sm.style,{left:'50%',top:(c.smoke/2)+'%',width:'100cqw',height:c.smoke+'%',zIndex:14,background:'radial-gradient(40cqw 14cqw at 25% 30%,rgba(90,90,100,.5),transparent 70%),radial-gradient(40cqw 14cqw at 70% 45%,rgba(90,90,100,.45),transparent 70%),linear-gradient(to bottom, rgba(95,95,105,.85) 0%, rgba(120,120,130,.6) 75%, rgba(140,140,150,0) 100%)'});stage.appendChild(sm);
+  sm.animate([{opacity:.85},{opacity:1},{opacity:.85}],{duration:2400,iterations:Infinity});
+  const im=putFriend(c,c.ans,12,95,c.ah);
+  await sayP('มาฝึกกัน ... ควันอยู่ข้างบน ... ลากน้องกระต่ายคลานต่ำ ๆ ไปที่ประตูทางออกเลย');
+  await actorDrag(im,[12,95],p=>{const top=p.y-c.ah;if(top<c.smoke){SND.cough();say('แค่ก ๆ ... ควันเยอะ ก้มต่ำ ๆ นะ');return 'bad'}if(p.x>c.door)return 'ok';return null},
+    p=>{const top=p.y-c.ah;if(top<c.smoke-2)return {x:p.x,y:c.smoke+c.ah-1};return p});
+  SND.tada();sparkle(c.door,80,9);await sayP('ออกมาข้างนอกได้แล้ว ปลอดภัย ... แล้วรีบบอกผู้ใหญ่ ... โทร หนึ่ง เก้า เก้า เรียกนักดับเพลิงนะ')};
+
+/* 32 — stranger: shout NO, then run to mum */
+CASEFN[32]=async c=>{await safeStart(c);
+  const im=putFriend(c,c.ans,c.kit[0],c.kit[1],c.ah);
+  await sayP('ฝึกพูดเสียงดัง ๆ กัน ... กดปุ่ม ไม่ไป เลย');
+  await bigButton('✋ ไม่ไป!');const b=bub(c.kit[0],c.kit[1]-c.ah-2,'ไม่ไป! ✋');SND.boo();await sayP('ไม่ไป ... หนูไม่ไปกับคนแปลกหน้า');b.remove();
+  await sayP('ลากน้องแมววิ่งไปหาคุณแม่หมีเลย');
+  await actorDrag(im,c.kit,p=>{if(dist(p,{x:c.mom[0],y:c.mom[1]})<c.mom[2])return 'ok';if(p.x<c.wolfX){say('อย่าเข้าใกล้คนแปลกหน้านะ');return 'bad'}return null},
+    p=>p.x<c.wolfX-2?{x:c.wolfX,y:p.y}:p);
+  SND.tada();sparkle(c.mom[0],c.mom[1]-10,9,['💖','✨','💕']);await sayP('ถึงคุณแม่แล้ว ปลอดภัย ... แล้วเล่าให้คุณแม่ฟังด้วยนะ ว่ามีคนแปลกหน้ามาชวน')};
+
+/* 33 — hot stove: step away, then call a grown-up */
+CASEFN[33]=async c=>{await safeStart(c);
+  const hot=document.createElement('div');hot.className='ab';Object.assign(hot.style,{left:c.hot[0]+'%',top:c.hot[1]+'%',width:c.hot[2]+'cqw',height:c.hot[2]+'cqw',borderRadius:'50%',background:'radial-gradient(rgba(255,90,40,.42),rgba(255,140,60,0) 70%)',zIndex:9});stage.appendChild(hot);
+  hot.animate([{transform:'translate(-50%,-50%) scale(.9)'},{transform:'translate(-50%,-50%) scale(1.05)'}],{duration:900,iterations:Infinity,direction:'alternate'});
+  const im=putFriend(c,c.ans,c.start[0],c.start[1],c.ah);
+  await sayP('ตรงเตาร้อนมาก ... ลากน้องเป็ดถอยออกมาห่าง ๆ ทางขวาเลย');
+  await actorDrag(im,c.start,p=>{if(p.x>c.safeX)return 'ok';if(p.x<c.start[0]-6){SND.boo();say('ร้อน ... อย่าเข้าใกล้เตานะ');return 'bad'}return null},p=>p.x<c.start[0]-8?{x:c.start[0]-8,y:p.y}:p);
+  await sayP('ดีมาก ... ยืนห่าง ๆ แล้ว ... ทีนี้เรียกผู้ใหญ่มาช่วยกัน');
+  await bigButton('📣 เรียกผู้ใหญ่','sky');const b=bub(c.safeX+6,c.start[1]-c.ah-2,'ช่วยด้วย! 📣');await sayP('คุณแม่ ... มาช่วยหน่อย หม้อเดือดแล้ว');b.remove();
+  const mom=document.createElement('img');mom.src='img/q/p-mduck.webp';mom.className='ab';Object.assign(mom.style,{left:'108%',top:'72%',width:'20cqw',zIndex:15});stage.appendChild(mom);
+  await glide(mom,c.hot[0]+14,72,1400);hot.remove();SND.ding();sparkle(c.hot[0],c.hot[1],8);
+  await sayP('คุณแม่มาปิดเตาให้แล้ว ... ปลอดภัย ... ของร้อนให้ผู้ใหญ่จัดการนะ')};
+
+/* 34 — lost: find the store worker with a name badge */
+CASEFN[34]=async c=>{await safeStart(c);
+  await sayP('มาช่วยน้องเจี๊ยบที่หลงทางกัน ... แตะที่พี่พนักงานที่มีป้ายชื่อเลย');
+  const spots=c.staff.map(s=>tapSpot(s[0],s[1],s[2],false));const tk=token;
+  await new Promise((res,rej)=>{spots.forEach(sp=>sp.addEventListener('click',e=>{e.stopPropagation();spots.forEach(x=>x.remove());tk===token?res():rej(STOP)},{once:true}));
+    stage.addEventListener('click',function miss(e){if(tk!==token){stage.removeEventListener('click',miss);return}if(e.target.closest('.tap'))return;say('ลองหาพี่ที่ใส่ชุดพนักงาน มีป้ายชื่อนะ')});
+    if(SPD<1)setTimeout(res,60)});
+  SND.ding();const sp=bub(c.staff[0][0],c.staff[0][1]-14,'📢');await sayP('ประกาศค่ะ ... คุณแม่ของน้องเจี๊ยบ ... มารับน้องที่เคาน์เตอร์ด้วยค่ะ');sp.remove();
+  const mom=document.createElement('img');mom.src='img/q/p-hen.webp';mom.className='ab';Object.assign(mom.style,{left:'-12%',top:c.chick[1]+'%',width:'18cqw',zIndex:15});stage.appendChild(mom);
+  await glide(mom,c.chick[0]-12,c.chick[1],1400);SND.tada();sparkle(c.chick[0],c.chick[1]-8,9,['💖','✨','💕']);
+  await sayP('คุณแม่มาแล้ว ... เจอกันแล้ว ดีใจจัง')};
+
+/* 35 — ball in the pond: stay away from the water, fetch a grown-up */
+CASEFN[35]=async c=>{await safeStart(c);
+  const im=putFriend(c,c.ans,c.start[0],c.start[1],c.ah);
+  await sayP('ห้ามเข้าใกล้น้ำนะ ... ลากน้องลิงไปบอกคุณลุงแพะเลย');
+  await actorDrag(im,c.start,p=>{if(dist(p,{x:c.goat[0],y:c.goat[1]})<c.goat[2])return 'ok';if(p.x<c.waterX){SND.boo();say('อันตราย ... ห้ามเข้าใกล้น้ำนะ');return 'bad'}return null},p=>p.x<c.waterX-2?{x:c.waterX,y:p.y}:p);
+  const b=bub(c.goat[0],c.goat[1]-c.ah-4,'บอลตกน้ำ ช่วยหน่อย');await sayP('คุณลุงแพะ ... บอลลอยไปกลางสระ ช่วยหน่อยครับ');b.remove();
+  const patch=ab('',c.ball[0],c.ball[1],'');Object.assign(patch.style,{width:'9cqw',height:'8cqw',borderRadius:'50%',background:`radial-gradient(${c.water} 55%,transparent 72%)`,zIndex:11});
+  const ball=ab('',c.ball[0],c.ball[1],'');Object.assign(ball.style,{width:'6.6cqw',height:'6.6cqw',borderRadius:'50%',background:'radial-gradient(circle at 35% 35%,#ff8a7a,#e43b2c 60%,#b02418)',boxShadow:'0 .5cqw 0 rgba(0,0,0,.2)',zIndex:12});
+  await sayP('คุณลุงใช้ไม้ยาว เขี่ยบอลเข้าฝั่งให้');SND.splash();await glide(ball,c.ballTo[0],c.ballTo[1],1600);SND.ding();sparkle(c.ballTo[0],c.ballTo[1],8);
+  await sayP('ได้บอลคืนแล้ว ... ปลอดภัยด้วย ... ห้ามลงน้ำเองนะ ให้ผู้ใหญ่ช่วยทุกครั้ง')};
+
+/* 36 — earthquake: drop, cover, hold on */
+CASEFN[36]=async c=>{await safeStart(c);
+  stage.classList.add('shake');const im=friends()[c.ans].querySelector('img');
+  await sayP('พื้นยังสั่นอยู่ ... มาฝึกกัน ... กดปุ่มตามลำดับนะ ... หมอบ ป้อง เกาะ');
+  const steps=[['🙇 หมอบ','หมอบลงต่ำ ๆ'],['🙆 ป้อง','เอามือป้องหัวไว้'],['✊ เกาะ','เกาะขาโต๊ะไว้แน่น ๆ']];
+  const tray=$('tray');let w=tray.querySelector('.tools');if(!w){w=document.createElement('div');w.className='tools';tray.prepend(w)}
+  w.innerHTML=steps.map((s,i)=>`<button class="bigbtn ${i?'off':'go'}" type="button" data-i="${i}" style="font-size:clamp(18px,5vw,24px);padding:10px 16px">${s[0]}</button>`).join('');requestAnimationFrame(()=>fitLine(c));
+  const tk=token;
+  await new Promise((res,rej)=>{let n=0;w.addEventListener('click',async e=>{const b=e.target.closest('.bigbtn');if(!b||tk!==token)return;const i=+b.dataset.i;
+      if(i!==n){say('ทำตามลำดับนะ ... '+steps[n][0].split(' ')[1]+' ก่อนจ้ะ');return}
+      b.classList.remove('go');b.classList.add('off');b.style.opacity=.55;n++;SND.ding();im.animate([{transform:'scale(1)'},{transform:'scale(1.1) translateY(-4%)'},{transform:'scale(1)'}],{duration:450*SPD});
+      say(steps[i][1]);if(n<3){const nb=w.querySelector(`[data-i="${n}"]`);nb.classList.remove('off');nb.classList.add('go')}else{await wait(1400);tk===token?res():rej(STOP)}});
+    if(SPD<1)setTimeout(res,60)});
+  w.remove();fitLine(c);stage.classList.remove('shake');SND.tada();
+  await sayP('พื้นหยุดสั่นแล้ว ... ปลอดภัย ... หมอบ ป้อง เกาะ เก่งมากเลย')};
+
+</script>
+<script>
+/* ================= engine ================= */
+const $=id=>document.getElementById(id);
+const SPD=/fast/.test(location.search)?0.02:1;const MUTE=/mute/.test(location.search);
+const STOP={stop:1};
+const NUMW=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก'];
+let token=0,cur=null,mist=0,cleanups=[],lastLine='';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SAVE=store.get('quest-v1',{});
+const saveS=()=>store.set('quest-v1',SAVE);
+
+/* ---------- sounds ---------- */
+let ac;
+function actx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
+function tone(fs,d,type,vol,gap){const a=actx();if(!a)return;try{fs.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*(gap||.1);o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.14,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)})}catch(e){}}
+function noise(d,vol,f){const a=actx();if(!a)return;try{const n=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=n.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
+  const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=n;bp.type='bandpass';bp.frequency.value=f||900;g.gain.value=vol||.25;s.connect(bp).connect(g).connect(a.destination);s.start()}catch(e){}}
+const SND={pop:()=>tone([660,990],.12,'triangle',.12,.06),ding:()=>tone([988,1319],.22,'triangle',.13,.08),boo:()=>tone([300,240],.22,'sine',.1,.12),
+  tada:()=>tone([523,659,784,1047],.3,'triangle',.14,.1),beep:f=>tone([f||900],.07,'square',.035),whoosh:()=>noise(.35,.18,1400),cough:()=>{noise(.18,.3,600);setTimeout(()=>noise(.18,.3,600),230)},
+  stick:()=>tone([1500,2200],.08,'square',.05,.05),splash:()=>noise(.5,.3,500),drip:()=>tone([1200,700],.12,'sine',.08,.07)};
+
+/* ---------- speech ---------- */
+function talk(t){$('talkTxt').textContent=t.replace(/ \.\.\. /g,' ').replace(/\s+/g,' ')}
+function sayP(t){const tk=token;lastLine=t;talk(t);$('talk').classList.add('on');
+  return new Promise((res,rej)=>{let done=false;
+    const fin=()=>{if(done)return;done=true;clearTimeout(tm);if(tk===token)$('talk').classList.remove('on');setTimeout(()=>tk===token?res():rej(STOP),SPD<1?5:180)};
+    const tm=setTimeout(fin,SPD<1?40:MUTE?700:(Math.max(2600,t.replace(/[\s.]/g,'').length*290)+3000));
+    try{if(SPD<1||MUTE)setTimeout(fin,SPD<1?30:650);else Voice.say(t,fin)}catch(e){fin()}})}
+function say(t){lastLine=t;talk(t);try{if(SPD>=1&&!MUTE)Voice.say(t)}catch(e){}}
+function wait(ms){const tk=token;return new Promise((res,rej)=>setTimeout(()=>tk===token?res():rej(STOP),ms*SPD))}
+function never(){const tk=token;return new Promise((res,rej)=>{const iv=setInterval(()=>{if(tk!==token){clearInterval(iv);rej(STOP)}},300)})}
+
+/* ---------- stage helpers ---------- */
+const stage=$('stage');
+const SW=()=>stage.clientWidth, SH=()=>stage.clientHeight;
+function ab(html,x,y,cls,w){const d=document.createElement('div');d.className='ab '+(cls||'');d.innerHTML=html;d.style.left=x+'%';d.style.top=y+'%';if(w!=null)d.style.width=w+'cqw';stage.appendChild(d);return d}
+function clearStage(){[...stage.children].forEach(ch=>{if(ch.id!=='bg')ch.remove()});stage.classList.remove('shake')}
+function toStage(cx,cy){const r=stage.getBoundingClientRect();return {x:(cx-r.left)/r.width*100,y:(cy-r.top)/r.height*100,inside:cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom}}
+const dist=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*(2/3));
+function sparkle(x,y,n,set){set=set||['✨','⭐','🌟','💫'];for(let i=0;i<(n||7);i++){const s=document.createElement('div');s.className='spark';s.textContent=set[i%set.length];s.style.left=x+'%';s.style.top=y+'%';
+  const a=Math.PI*2*i/(n||7);s.style.setProperty('--dx',Math.cos(a)*14+'cqw');s.style.setProperty('--dy',Math.sin(a)*10+'cqw');stage.appendChild(s);setTimeout(()=>s.remove(),1100)}}
+function ring(x,y,r){const d=document.createElement('div');d.className='ring';d.style.left=x+'%';d.style.top=y+'%';d.style.width=d.style.height=(r*2)+'cqw';stage.appendChild(d);return d}
+function bub(x,y,text){const b=ab(text,x,y,'bub');return b}
+function rectOf(el){return el.getBoundingClientRect()}
+function centerOf(el){const r=el.getBoundingClientRect();return {cx:r.left+r.width/2,cy:r.top+r.height/2}}
+/* animate an absolutely placed stage element to (x,y)% */
+function glide(el,x,y,ms,ease){return el.animate([{left:el.style.left,top:el.style.top},{left:x+'%',top:y+'%'}],{duration:(ms||600)*SPD,easing:ease||'ease-in-out',fill:'forwards'}).finished.then(()=>{el.style.left=x+'%';el.style.top=y+'%'})}
+function confetti(){const set=['⭐','✨','🎉','🌟','💖','🎈'];for(let i=0;i<24;i++){const s=document.createElement('span');s.className='conf';s.textContent=set[i%set.length];
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.8+Math.random()*1.5)+'s';s.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
+
+/* ---------- steps ---------- */
+const STEPS={det:[['🔍','หาเบาะแส'],['🧪','ทดลอง'],['👉','จับคนร้าย']],safe:[['🔍','หาอันตราย'],['🤔','เลือก'],['🏃','ทำตาม']]};
+function setupSteps(c){const s=STEPS[c.ch==='safe'?'safe':'det'];$('steps').innerHTML=s.map(x=>`<span><b>${x[0]}</b><span class="lb">${x[1]}</span></span>`).join('')}
+function setStep(i){[...$('steps').children].forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('done',k<i)})}
+
+/* ---------- layout ---------- */
+function fitStage(){const vh=window.innerHeight,vw=Math.min(window.innerWidth,760);const minTray=vw<500?200:230;const maxH=vh-52-64-minTray-46;
+  const w=Math.max(280,Math.min(vw-28,maxH*1.5));document.querySelector('.stagebox').style.maxWidth=w+'px';document.querySelector('.stagebox').style.margin='0 auto';
+  if(cur)fitLine(cur)}
+function fitLine(c){const tray=$('tray');const line=tray.querySelector('.line');if(!line||!c.fw)return;const extra=tray.querySelector('.tools')?tray.querySelector('.tools').offsetHeight+8:0;
+  const avail=tray.clientWidth*0.98;const ratio=c.fw.reduce((a,w)=>a+w/c.fh,0);let lh=(avail*0.94)/ratio;const maxH=Math.max(80,tray.clientHeight-34-extra);lh=Math.min(lh,maxH,300);tray.style.setProperty('--lh',lh+'px')}
+window.addEventListener('resize',()=>{if(!$('play').hidden)fitStage()});
+
+/* ---------- lineup (the four friends) ---------- */
+function lineup(c){const tray=$('tray');tray.innerHTML='';const line=document.createElement('div');line.className='line';
+  c.names.forEach((n,k)=>{const b=document.createElement('button');b.className='fr';b.type='button';b.dataset.k=k;b.setAttribute('aria-label',n);
+    b.innerHTML=`<img src="img/q/c${c.id}-f${k+1}.webp" alt="">${c.nonames?'':`<span class="nm">${n}</span>`}`;line.appendChild(b)});
+  tray.appendChild(line);requestAnimationFrame(()=>fitLine(c));return [...line.children]}
+const friends=()=>[...$('tray').querySelectorAll('.fr')];
+function react(el,text){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');el.querySelectorAll('.bub2').forEach(x=>x.remove());if(text){const b=document.createElement('span');b.className='bub2';b.textContent=text;el.appendChild(b)}}
+function pickFriend(){const tk=token;return new Promise((res,rej)=>{const tray=$('tray');
+  const h=e=>{const b=e.target.closest('.fr');if(!b||b.classList.contains('dim'))return;done();tk===token?res(+b.dataset.k):rej(STOP)};
+  const done=()=>tray.removeEventListener('click',h);tray.addEventListener('click',h);cleanups.push(done)})}
+/* a point inside a friend's picture: px,py are % of the cutout image */
+function friendPoint(el,px,py){const img=el.querySelector('img');const r=img.getBoundingClientRect();return {cx:r.left+r.width*px/100,cy:r.top+r.height*py/100}}
+function numOn(el,px,py,n){const img=el.querySelector('img');const d=document.createElement('span');d.className='num';d.textContent=n;d.style.position='absolute';
+  d.style.left=(img.offsetLeft+img.clientWidth*px/100)+'px';d.style.top=(img.offsetTop+img.clientHeight*py/100)+'px';el.appendChild(d);return d}
+
+/* ---------- drag or tap ----------
+   src: element the child grabs; makeGhost(): element shown under the finger
+   onDrop(cx,cy) -> true (kept) / false (fly back);  onTap() for a plain tap */
+let busy=false;
+function draggable(src,{ghost,onDrop,onTap,size}){
+  let st=null,g=null;
+  const down=e=>{if(busy)return;e.preventDefault();st={x:e.clientX,y:e.clientY,id:e.pointerId};try{src.setPointerCapture(e.pointerId)}catch(_){}};
+  const move=e=>{if(!st||e.pointerId!==st.id)return;if(!g&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10){g=document.createElement('img');g.className='ghost';g.src=ghost;g.style.width=(size||110)+'px';document.body.appendChild(g);src.style.opacity=.45}
+    if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}};
+  const up=async e=>{if(!st||e.pointerId!==st.id)return;const was=g;st=null;
+    if(!was){if(onTap&&!busy){busy=true;try{await onTap()}catch(err){if(err!==STOP)console.error(err)}finally{busy=false}}return}
+    g=null;busy=true;let ok=false;was.style.visibility='hidden';try{ok=await onDrop(e.clientX,e.clientY,was)}catch(err){if(err!==STOP)console.error(err)}
+    if(!ok){was.style.visibility='';const r=src.getBoundingClientRect();was.style.transition=`left ${.35*SPD}s,top ${.35*SPD}s`;was.style.left=(r.left+r.width/2)+'px';was.style.top=(r.top+r.height/2)+'px';await new Promise(r=>setTimeout(r,360*SPD))}
+    was.remove();src.style.opacity='';busy=false};
+  const cancel=e=>{if(g){g.remove();g=null}st=null;src.style.opacity=''};
+  src.addEventListener('pointerdown',down);src.addEventListener('pointermove',move);src.addEventListener('pointerup',up);src.addEventListener('pointercancel',cancel);
+  const off=()=>{src.removeEventListener('pointerdown',down);src.removeEventListener('pointermove',move);src.removeEventListener('pointerup',up);src.removeEventListener('pointercancel',cancel);cancel()};
+  cleanups.push(off);return off}
+/* every friend can be tapped or dragged onto the stage; act(k, dropPoint|null) returns true when solved */
+function friendAct(act,{needStage}={}){const tk=token;return new Promise((res,rej)=>{let offs=[];
+  const finish=v=>{offs.forEach(f=>f());tk===token?res(v):rej(STOP)};
+  friends().forEach(el=>{const k=+el.dataset.k;offs.push(draggable(el,{ghost:el.querySelector('img').src,size:Math.min(160,el.querySelector('img').clientWidth*1.1),
+    onTap:async()=>{if(await act(k,null))finish(k)},
+    onDrop:async(cx,cy)=>{const p=toStage(cx,cy);if(needStage&&!p.inside)return false;if(await act(k,p))finish(k);return false}}))})})}
+/* a tool (prop) in the tray that is dragged onto friends or onto the stage */
+function toolTray(items){const tray=$('tray');let t=tray.querySelector('.tools');if(!t){t=document.createElement('div');t.className='tools';tray.prepend(t)}
+  t.innerHTML=items.map((it,i)=>`<button class="tool press" type="button" data-i="${i}" aria-label="${it.n}">${it.emo?`<span class="emo">${it.emo}</span>`:`<img src="${it.img}" alt="">`}<span>${it.n}</span></button>`).join('');
+  requestAnimationFrame(()=>cur&&fitLine(cur));return [...t.children]}
+function friendAt(cx,cy){return friends().find(el=>{const r=el.getBoundingClientRect();return cx>=r.left-8&&cx<=r.right+8&&cy>=r.top-20&&cy<=r.bottom+8})}
+
+/* ---------- tap spots on the stage ---------- */
+function tapSpot(x,y,r,hint){const d=document.createElement('button');d.type='button';d.className='tap'+(hint?' hint':'');d.style.left=x+'%';d.style.top=y+'%';d.style.width=d.style.height=(r*2)+'cqw';stage.appendChild(d);return d}
+function onTapSpot(el){const tk=token;return new Promise((res,rej)=>{const h=e=>{e.stopPropagation();el.removeEventListener('click',h);tk===token?res():rej(STOP)};el.addEventListener('click',h);cleanups.push(()=>el.removeEventListener('click',h))})}
+
+/* ---------- step 1: magnifying glass ---------- */
+function hunt(c){const tk=token;setStep(0);
+  const clue={x:c.clue[0],y:c.clue[1]},R=c.clue[2];
+  const lens=document.createElement('div');lens.className='lens';lens.innerHTML='<span class="hand">👆</span>';stage.appendChild(lens);
+  let p={x:(c.lens||[16,76])[0],y:(c.lens||[16,76])[1]};const Z=2.3;
+  const draw=()=>{const w=SW(),h=SH(),D=lens.offsetWidth||w*.3;lens.style.left=p.x+'%';lens.style.top=p.y+'%';lens.style.backgroundImage=`url("${c.bg}")`;
+    lens.style.backgroundSize=`${w*Z}px ${h*Z}px`;lens.style.backgroundPosition=`${-(p.x/100*w*Z-D/2+lens.clientLeft)}px ${-(p.y/100*h*Z-D/2+lens.clientTop)}px`};
+  draw();
+  return new Promise((res,rej)=>{let drag=false,found=false,lastBeep=0,idle=Date.now(),lvl=0,hintRing=null;
+    const check=(fp)=>{const d=Math.min(dist(p,clue),fp?dist(fp,clue)+R*.35:99);const now=Date.now();lens.classList.toggle('hot',d<R*2.2);
+      if(d<R*2.8&&now-lastBeep>(d<R*1.5?150:d<R*2.1?280:450)){lastBeep=now;SND.beep(650+Math.max(0,R*2.8-d)*45)}
+      if(d<R)finish()};
+    const down=e=>{if(found)return;drag=true;actx();lens.querySelector('.hand')?.remove();try{stage.setPointerCapture(e.pointerId)}catch(_){};mv(e)};
+    const mv=e=>{if(!drag||found)return;const q=toStage(e.clientX,e.clientY);const fp={x:q.x,y:q.y};p={x:Math.max(2,Math.min(98,q.x)),y:Math.max(4,Math.min(96,q.y-(e.pointerType==='mouse'?0:9)))};draw();idle=Date.now();check(fp)};
+    const up=()=>{drag=false};
+    stage.addEventListener('pointerdown',down);stage.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+    const iv=setInterval(async()=>{if(tk!==token||found)return;const t=Date.now()-idle;
+      if(lvl===0&&t>9000){lvl=1;say('ลองลากแว่นขยาย ไปดูทั่ว ๆ ภาพนะ ... ถ้าใกล้เบาะแส จะมีเสียงติ๊ด ๆ')}
+      else if(lvl===1&&t>19000){lvl=2;hintRing=ring(clue.x,clue.y,R*1.3);hintRing.style.opacity=.55;say('เบาะแสอยู่แถว ๆ วงกลมสีเหลืองนะ')}},1000);
+    const off=()=>{clearInterval(iv);stage.removeEventListener('pointerdown',down);stage.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)};
+    cleanups.push(off);
+    function finish(){if(found)return;found=true;off();if(hintRing)hintRing.remove();lens.classList.add('found');p={...clue};draw();SND.tada();
+      setTimeout(()=>{if(tk!==token)return;sparkle(clue.x,clue.y,8);setTimeout(()=>{if(tk!==token)return;lens.style.transition='opacity .4s';lens.style.opacity=0;setTimeout(()=>lens.remove(),420);
+        const rg=ring(clue.x,clue.y,R*1.15);rg.classList.add('cluering');res()},500*SPD)},450*SPD)}
+    if(SPD<1){setTimeout(()=>{if(!found){p={...clue};finish()}},60)}
+  })}
+
+/* ---------- step 3: who did it? ---------- */
+async function accuse(c,ask){setStep(c.ch==='safe'?1:2);const frs=friends();frs.forEach(f=>f.classList.remove('dim','no'));
+  await sayP(ask||c.ask||'ใครเป็นคนทำนะ ... แตะเลือกเลย');
+  for(;;){const k=await pickFriend();const el=frs[k];
+    if(k===c.ans){el.classList.add('yes');SND.ding();react(el,c.ch==='safe'?'👍':'แหะ ๆ');return k}
+    mist++;el.classList.remove('no');void el.offsetWidth;el.classList.add('no');SND.boo();
+    await sayP((c.no&&c.no[k])?('อุ๊ย ... '+c.no[k]+' ... ลองเลือกใหม่อีกทีนะ'):('อุ๊ย ไม่ใช่น้อง'+c.names[k]+'จ้ะ ... ลองดูเบาะแสอีกทีนะ'))}}
+
+/* ---------- screens ---------- */
+const show=id=>['home','map','play','book'].forEach(s=>$(s).hidden=s!==id);
+function leave(){token++;cleanups.splice(0).forEach(f=>{try{f()}catch(e){}});busy=false;try{Voice.stop()}catch(e){}$('win').hidden=true;document.querySelectorAll('.ghost').forEach(g=>g.remove())}
+const chOf=k=>CH.find(c=>c.key===k);
+const casesOf=k=>IDS.filter(id=>Q[id].ch===k);
+const unlocked=id=>{const l=casesOf(Q[id].ch);const i=l.indexOf(id);return i===0||!!SAVE[l[i-1]]};
+function renderHome(){const tot=IDS.reduce((a,id)=>a+(SAVE[id]||0),0);$('hStars').textContent='⭐ '+tot;
+  const got=IDS.filter(id=>SAVE[id]).length;$('hStk').textContent=`${got}/${IDS.length}`;
+  $('chapters').innerHTML=CH.filter(ch=>casesOf(ch.key).length).map(ch=>{const l=casesOf(ch.key);const d=l.filter(id=>SAVE[id]).length;
+    return `<button class="chap" type="button" data-ch="${ch.key}" aria-label="${ch.name}"><span class="pic"><img src="${Q[l[0]].bg}" alt=""><span class="ic">${ch.ico}</span></span>
+    <span class="t"><b>${ch.name}</b><span class="sub">${ch.sub}</span><span class="stk-row">${l.map(id=>`<i class="${SAVE[id]?'on':''}"></i>`).join('')}</span><span class="go" style="background:${ch.color}">${d===l.length?'เล่นอีก ▶':'เล่น ▶'}</span></span></button>`}).join('')}
+let curCh=null;
+function openMap(key,talkIt){leave();curCh=key;const ch=chOf(key);show('map');$('mTitle').textContent=ch.ico+' '+ch.name;
+  const l=casesOf(key);const nowId=l.find(id=>!SAVE[id]&&unlocked(id));
+  $('trail').innerHTML=l.map((id,i)=>{const c=Q[id];const lock=!unlocked(id);const s=SAVE[id]||0;
+    return `<button class="stop ${lock?'lock':''} ${id===nowId?'now':''}" type="button" data-id="${id}" style="--cc:${ch.color}" aria-label="ข้อ ${i+1} ${c.title}">
+      <span class="ph"><img src="${c.bg}" alt=""></span><span><span class="n">ข้อ ${i+1}</span><b>${c.title}</b><span class="st">${s?'★'.repeat(s)+'☆'.repeat(3-s):''}</span></span>
+      ${s?`<img class="sk" src="img/q/c${id}-f${c.ans+1}.webp" alt="">`:''}</button>`}).join('');
+  if(talkIt)say(ch.say)}
+async function play(id){leave();const tk=token;cur=Q[id];mist=0;show('play');setupSteps(cur);clearStage();$('tray').innerHTML='';talk('');
+  $('bg').src=cur.bg;fitStage();
+  try{await CASEFN[id](cur);if(tk!==token)return;await winCase(cur)}catch(e){if(e!==STOP)console.error(e)}}
+async function winCase(c){const tk=token;const s=mist===0?3:mist<=2?2:1;SAVE[c.id]=Math.max(SAVE[c.id]||0,s);saveS();
+  const l=casesOf(c.ch);const nx=l[l.indexOf(c.id)+1];
+  $('wTitle').textContent=c.ch==='safe'?'ปลอดภัยแล้ว!':'ไขคดีสำเร็จ!';
+  $('wStars').innerHTML=[0,1,2].map(k=>`<span class="${k<s?'on':''}">★</span>`).join('');
+  $('wSticker').src=`img/q/c${c.id}-f${c.ans+1}.webp`;$('wMsg').textContent=c.lesson.replace(/ \.\.\. /g,' ');
+  $('wNext').textContent=nx?'ไปต่อ ▶':'🏠 หน้าแรก';$('wNext').onclick=()=>nx?play(nx):(leave(),renderHome(),show('home'));
+  await wait(400);$('win').hidden=false;confetti();SND.tada();
+  await sayP((c.ch==='safe'?'เก่งมาก ปลอดภัยแล้ว':'ไขคดีสำเร็จ')+' ... ได้สติกเกอร์น้อง'+c.names[c.ans]+' ... '+c.lesson)}
+function renderBook(){$('bookBody').innerHTML=CH.filter(ch=>casesOf(ch.key).length).map(ch=>`<div class="bookh">${ch.ico} ${ch.name}</div><div class="book">${casesOf(ch.key).map(id=>{const c=Q[id];const on=!!SAVE[id];
+  return `<div class="slot ${on?'on':'off'}"><img src="img/q/c${id}-f${c.ans+1}.webp" alt="${on?c.names[c.ans]:'ยังไม่ได้'}"></div>`}).join('')}</div>`).join('')}
+
+$('chapters').addEventListener('click',e=>{const b=e.target.closest('.chap');if(b){actx();openMap(b.dataset.ch,true)}});
+$('trail').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;const id=+b.dataset.id;if(!unlocked(id)){SND.boo();say('ข้อนี้ยังล็อกอยู่นะ ... เล่นข้อก่อนหน้าให้ผ่านก่อนจ้ะ');return}actx();play(id)});
+$('mBack').onclick=()=>{leave();renderHome();show('home')};
+$('mSay').onclick=()=>say(chOf(curCh).say);
+$('pBack').onclick=()=>openMap(cur.ch,false);
+$('pSay').onclick=()=>{if(lastLine)say(lastLine)};
+$('wMap').onclick=()=>openMap(cur.ch,false);
+$('openBook').onclick=()=>{leave();renderBook();show('book');say('สมุดสติกเกอร์ของหนู ... ไขคดีให้ครบ จะได้สติกเกอร์ครบทุกตัวเลย')};
+$('bBack').onclick=()=>{leave();renderHome();show('home')};
+renderHome();
+let greeted=false;
+document.addEventListener('pointerdown',e=>{actx();if(!greeted&&!$('home').hidden&&!e.target.closest('button,a')){greeted=true;say('สวัสดีจ้ะ นักสืบจิ๋ว ... วันนี้มีภารกิจลับรออยู่ ... เลือกเล่มที่อยากเล่นได้เลย')}},{capture:true});
+/* jump straight to a case for testing: quest.html#c21 */
+if(/^#c\d+$/.test(location.hash)){const id=+location.hash.slice(2);if(Q[id])play(id)}
+
+</script>
+</body></html>
